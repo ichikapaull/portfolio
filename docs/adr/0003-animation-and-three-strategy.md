@@ -2,6 +2,6 @@
 
 Status: Accepted
 
-Use CSS for state transitions and the current Motion package for orchestrated client interactions. Use React Three Fiber for one lightweight “problem to system” hero diagram only if the production chunk remains within budget.
+Use CSS for state transitions and leaf-level Motion only where orchestration proves necessary. The finished v1 “problem to system” hero is a semantic SVG/CSS diagram. React Three Fiber remains an off-by-default enhancement that may ship only if its entire transitive production chunk remains within budget and it adds meaning beyond the SVG.
 
-The 3D scene loads after initial content, only on capable fine-pointer displays, and has a complete SVG/CSS fallback. Reduced motion and mobile select the fallback. GSAP is excluded because no v1 interaction requires its timeline/runtime cost.
+The optional scene may load after initial content and idle only on visible desktop, fine-pointer/hover, non-Save-Data, non-reduced-motion sessions. It uses demand rendering and pauses offscreen. The SVG never leaves the DOM. GSAP, global page transitions, companion cursor, and magnetic controls are excluded from the v1 baseline.

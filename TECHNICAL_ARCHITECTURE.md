@@ -5,7 +5,7 @@
 - Next.js 16.2.10 App Router in standalone Node.js output.
 - React Server Components and server-side Payload Local API reads by default.
 - Payload CMS with `@payloadcms/db-postgres`, PostgreSQL, Lexical, Sharp image derivatives, localized fields, access control, versions, drafts, and scheduled publishing.
-- One web container and one lightweight Payload jobs worker in production; PostgreSQL and Umami are separate Coolify services.
+- One web container and one lightweight Payload jobs worker in production; PostgreSQL and optional Umami are separate Coolify services.
 - Node.js 24 LTS production base unless a verified package constraint requires Node.js 22 LTS.
 
 ## Boundaries
@@ -23,39 +23,48 @@ Payload worker ─ jobs runner ─ scheduled publish queue
 Media uploads ─ Payload metadata + persistent filesystem volume
 ```
 
-The frontend repository seed is an availability fallback for development and CMS outages; Payload remains the editorial source of truth once populated. Queries are centralized so fallback and CMS results share a typed view model.
+Repository seed content is an explicit, idempotent development/bootstrap mode, never an automatic production outage fallback. An empty CMS result may be intentional and must not resurrect repository content. Production CMS failure renders a bounded honest unavailable state while preserving the shell.
+
+Three server-only repositories are non-interchangeable:
+
+- Public: `overrideAccess: false`, no user, `draft: false`, exact locale, `fallbackLocale: false`, public/readiness predicates, fixed field selection, and bounded depth/limit.
+- Preview: re-authenticated Payload administrator on every read, `overrideAccess: false`, `draft: true`, no seed mode, no-store, and noindex.
+- Maintenance/submission: narrow privileged operations for migrations, audited seed work, and server-owned pending comment creation after validation.
+
+Direct Payload Local API reads outside these boundaries are prohibited. Public pages, metadata, search, sitemap, adjacency, and structured data use one `isPublicDocument(document, locale, now)` predicate.
 
 ## Security architecture
 
-- CSP nonces/strict directives where compatible with Next.js, with provider sources enabled only when configured.
+- Public and Payload-admin CSPs are separate. The public policy is introduced report-only, then enforced; provider sources are enabled only when configured. A nonce/dynamic-rendering tradeoff is measured before activation.
 - Frame ancestors denied for public/admin except documented embed needs; referrer and permissions policies are restrictive.
-- Server-only environment access, Zod schemas, normalized plain text, bounded strings/arrays, MIME and signature-aware attachment validation, and safe errors.
-- Turnstile verification, honeypots, and a replaceable rate-limit interface. Single-instance deployments use bounded in-memory limiting; multi-instance production must configure shared Redis-compatible storage before scaling horizontally.
-- Preview uses an authenticated, time-bounded mechanism and draft reads never flow through public endpoints.
+- Server-only environment access, Zod schemas, normalized plain text, bounded strings/arrays, and safe errors.
+- Turnstile verifies success, bounded token, fixed action, configured hostname, and age response with a short timeout. Honeypots and a replaceable limiter use trusted-proxy IP extraction, versioned HMAC keys, bounded TTL/cardinality, route buckets, and a global circuit breaker. Single-instance deployments may use memory; horizontal scaling requires shared storage.
+- Preview is behind the independent admin gateway, uses an active Payload session plus a short-lived secure draft cookie, allowlists internal redirects, bypasses public caches, and emits no-store/noindex.
+- Public attachments are deferred from v1 to avoid pre-validation multipart buffering and unsafe mailbox payloads.
 
 ## Internationalization
 
-All URLs include locale. `ENABLED_LOCALES` is parsed against `en,tr`, defaults to `en`, and cannot expose unsupported values. Middleware/root routing consults a locale cookie and `Accept-Language`. Public Payload reads set `fallbackLocale: false`; unavailable translation routes are `notFound()`. Metadata, canonical, sitemap, and `hreflang` derive only from actual enabled content.
+All URLs include locale. `ENABLED_LOCALES` is parsed against `en,tr`, defaults to `en`, and cannot expose unsupported values. Next 16 `proxy.ts` handles only root negotiation using a validated explicit cookie, q-weighted `Accept-Language`, then English; explicit locale URLs are never renegotiated. Public Payload reads set `fallbackLocale: false` and require `readyLocales`; unavailable translations are `notFound()`. Metadata, canonical, search, sitemap, adjacency, and reciprocal `hreflang` use the same readiness predicate.
 
 ## Performance budget
 
 | Resource | Route budget (compressed) | Rule |
 | --- | ---: | --- |
 | Shared first-load client JS | 110 kB | Navigation, theme, palette, minimal analytics only |
-| Home-only 3D chunk | 160 kB | Lazy after content/idle; desktop fine pointer; no reduced motion |
+| Home-only 3D chunk | 160 kB gzip | Full transitive chunk set; feature-flagged off by default |
 | Other route-specific JS | 45 kB | Interactive feature only; prefer server rendering |
 | Critical CSS | 35 kB | Tokenized and route-pruned |
-| Above-fold images | 180 kB each | Correct sizes, AVIF/WebP, dimensions reserved |
+| Initially requested raster images | 200 kB total | LCP target 120–150 kB; dimensions reserved |
 | Font transfer | 180 kB total | Subsets and minimal weights |
 | Third-party critical requests | 0 | Analytics, embeds, and Calendly are deferred |
 
-Core targets: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at the 75th percentile on representative mobile hardware. An effect that breaks the budget is simplified or removed.
+All byte budgets are deterministic gzip totals in CI; real Brotli transfer is additionally reported through the production proxy. Core lab targets are LCP ≤2.5s and CLS ≤0.1; interaction tasks caused by enhancements stay under 50ms. INP ≤200ms and 75th-percentile CWV are field goals and are never claimed from Lighthouse alone. An effect that breaks the budget is removed before the budget is relaxed.
 
 ## Resilience
 
 - Health endpoint separates process liveness from database readiness.
 - Public content has explicit unavailable/empty states and never exposes stack traces.
-- Contact data exists only during the request; attachments remain in memory and are discarded after Resend completes.
+- Contact data exists only during the application request. Resend and the destination mailbox necessarily process and may retain the delivered message.
 - Analytics, Calendly, 3D, embeds, comments, and CMS editorial enhancements fail independently of core reading/navigation.
 
 ## Quality strategy

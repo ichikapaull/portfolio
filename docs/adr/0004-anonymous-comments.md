@@ -2,6 +2,6 @@
 
 Status: Accepted
 
-Comments require display name and plain-text body only. A dedicated server endpoint applies honeypot, Turnstile, length/content validation, rate limiting, sanitation, and optional keyed abuse-data hashing before creating a pending record. Only approved comments are public.
+Comments require display name and plain-text body only. A dedicated server endpoint applies honeypot, fixed-action/hostname Turnstile checks, length/content validation, trusted-proxy rate limiting, sanitation, and a versioned HMAC abuse digest before resolving a public/ready post and creating a server-owned pending record. Only approved comments and a minimal display projection are public.
 
-Raw IP values are never returned or intentionally persisted. Admins moderate in Payload. Links and HTML are rejected/neutralized to keep the small anonymous surface manageable.
+Raw IP values and request bodies are never intentionally logged, returned, or persisted. Digests and non-approved comments have documented short retention. Admins moderate in Payload. Links, markup, control characters, and HTML are rejected to keep the small anonymous surface manageable.

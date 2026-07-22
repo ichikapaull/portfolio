@@ -17,6 +17,9 @@ Visitors first meet a decisive statement, then a living diagram that turns input
 
 ## Composition
 
+- Grid: four columns on small screens, eight on tablets, and twelve on desktop, with fluid 16–64px page margins and 12–24px gutters.
+- Rhythm: major sections use a fluid 72–144px interval; reading copy stays near 62–70 characters and annotations near 24–34 characters.
+- Modes: statement + annotation, evidence/system map, and quiet reading. Content selects the mode; layouts never alternate mechanically.
 - Large statements are countered with narrow technical annotations.
 - Sections connect through a persistent ruled grid and progressive numbering, not isolated component islands.
 - Mentora temporarily changes the atmosphere toward chalk, notebook rules, and an education-specific amber/blue system.
@@ -30,6 +33,14 @@ Visitors first meet a decisive statement, then a living diagram that turns input
 - Link underlines behave like drawn annotations; buttons compress on activation; high-value desktop CTAs can move magnetically within a few pixels.
 - Page and menu transitions use opacity, clipping, and surface movement. They are short, interruptible, and absent under reduced motion.
 - The native cursor remains authoritative. A contextual companion cursor may only appear for fine pointers and cannot obscure focus or target states.
+
+State feedback uses 80–120ms, links and small changes 140–180ms, menu surfaces 180–240ms, and rare narrative reveals no longer than 320ms. Global page transitions, the companion cursor, and magnetic controls remain deferred until the static baseline passes performance and accessibility review.
+
+## Hero storyboard
+
+The signal path has four legible states: **Problem → Signals and constraints → Decisions and system → Useful outcome**. Inputs are graphite, decisions use ink/petrol, and only the outcome uses signal orange. The server-rendered SVG is the finished v1 experience. A canvas may later overlay it without carrying essential meaning or changing layout.
+
+Mobile places the statement and actions first, then renders a vertical four-stage path. Reduced motion, coarse pointers, data saving, narrow layouts, WebGL failure, or a disabled feature flag always keep the SVG.
 
 ## Restraint rules
 

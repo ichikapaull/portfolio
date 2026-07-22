@@ -12,6 +12,8 @@ A production-ready, self-hostable digital presence that combines Ilyas Dal's per
 4. Treat writing as a core product surface with strong reading ergonomics and structured publishing.
 5. Make every enhancement resilient: content and navigation work without 3D, motion, analytics, embeds, or Calendly.
 
+Three journeys govern page actions: hiring visitors move from work to About/Resume and contact; freelance prospects move from services to relevant evidence and inquiry; readers move from writing to related work and then About/contact. Every major page has one primary next action and one quiet alternate.
+
 ## Delivery phases
 
 ### 1. Foundation and specification
@@ -47,7 +49,7 @@ A production-ready, self-hostable digital presence that combines Ilyas Dal's per
 ## Definition of done
 
 - Build, lint, typecheck, and required automated tests pass.
-- Critical routes render at 320, 360, 390, 430, 768, 1024, and 1440 CSS pixels without page overflow.
+- Critical routes render at 320, 360, 390, 430, 768, 1024, and 1440 CSS pixels without page overflow, and reflow at 400% zoom/320 CSS-pixel equivalent.
 - Keyboard, reduced-motion, focus, form error, menu, palette, and long-form reading flows are verified.
 - Public CMS access cannot expose drafts or moderation/admin data.
 - No unverified fact is rendered as a claim and all missing real inputs are centralized.

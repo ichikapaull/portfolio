@@ -12,13 +12,13 @@ Email, password authentication, name, and role (`admin`). All operations require
 
 ### Projects
 
-Localized title, short summary, long summary, problem, context, research, solution, product decisions, design decisions, technical architecture, challenges, results, lessons, future plans, and SEO fields; shared slug; status; optional start/completion dates; ongoing state; role; stack list; optional repository/live URLs; private repository flag; featured flag; display order; visual theme; gallery; optional cover; drafts/versions/scheduled publish.
+Localized title, short summary, long summary, problem, context, research, solution, product decisions, design decisions, technical architecture, challenges, lessons, future plans, and SEO fields; shared slug; one `projectStage` enum; optional verified start/completion dates; role; controlled capabilities; stack list; structured evidence; optional related posts/services; optional public repository/live URLs; private repository flag without a stored private remote URL; featured flag; display order; visual treatment; ready locales; gallery; optional cover; drafts/versions/scheduled publish.
 
-Overview and technical deep-dive fields render in one semantic document. The UI may offer jump controls but cannot conceal meaningful content in inaccessible tabs.
+Overview and technical-deep-dive fields render in one semantic document. The overview contains stage, problem, role, constraints, key decisions, evidence, and current state; ordered deep-dive sections follow through semantic anchors. Empty optional sections are omitted. Mentora must use `in-development`; the single initial numeric evidence item belongs only to QR Menu and states that it was used across 84 restaurants.
 
 ### Posts
 
-Localized title, excerpt, rich body, SEO, and cover alt; shared slug; one category; many tags; content type; cover; published/updated/scheduled dates; computed/manual reading time; draft/published/archived/scheduled editorial state; drafts/versions/scheduling.
+Localized title, excerpt, rich body, and SEO; shared slug; ready locales; one category; many tags; controlled content type; cover; system-owned first-published timestamp; optional substantive-updated date; computed reading time; optional relations to projects/services; comments enabled flag; Payload `_status` as the single draft/published authority; versions and scheduling. Archived content is unpublished in v1 rather than creating a second state machine.
 
 ### Categories and Tags
 
@@ -34,7 +34,7 @@ Localized alt text, caption, credit/source where applicable, upload metadata, fo
 
 ### Services
 
-Localized name, summary, detail, ideal-for, deliverables, engagement model flag, order, and enabled state. No public price field.
+Localized name, summary, detail, structured ideal-for and deliverable lists, entry kind (`service` or `engagement-model`), related projects, ready locales, order, and enabled state. No public price field.
 
 ### Experience entries
 
@@ -52,7 +52,7 @@ Localized label/description, category, URL when verified, order, and enabled sta
 
 ### Site settings
 
-Localized site title, positioning, descriptions, availability, contact prompt, contact email display, privacy contact, profile URLs, Calendly URL, résumé asset references, default SEO, and organization data. Empty external values hide their controls.
+Localized site title, positioning, descriptions, availability, contact prompt, contact email display, privacy contact, verified profile URLs, Calendly URL, résumé asset references, default SEO, and conservatively verified organization data. Empty external values hide their controls.
 
 ### Navigation settings
 
@@ -60,7 +60,7 @@ Localized labels and ordered internal links for primary/secondary navigation. Ex
 
 ## Rich-text blocks
 
-Lexical paragraphs, headings, lists, quotations, links, and inline formatting plus structured Image, Code, Mermaid, YouTube, X, LinkedIn, Callout, and Divider blocks. Embeds store provider-specific identifiers or allowlisted canonical URLs—not HTML.
+Lexical paragraphs, headings, lists, quotations, safe links, and inline formatting plus structured Image, Code, Mermaid, YouTube, X, LinkedIn, Callout, and Divider blocks. Images reference Media as the authoritative alt/caption source. Code is escaped text with validated labels/highlights. Mermaid is bounded, strict, and carries a prose description. Embeds store provider-specific identifiers—not HTML or server-fetched arbitrary URLs.
 
 ## Seed policy
 
