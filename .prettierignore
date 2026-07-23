@@ -1,0 +1,7 @@
+.next
+coverage
+node_modules
+package-lock.json
+playwright-report
+src/payload-types.ts
+test-results
