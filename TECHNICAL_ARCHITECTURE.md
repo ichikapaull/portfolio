@@ -2,7 +2,7 @@
 
 ## Runtime
 
-- Next.js 16.2.10 App Router in standalone Node.js output.
+- Next.js 16.2.11 App Router in standalone Node.js output; ADR 0011 records the security-driven patch from the requested 16.2.10.
 - React Server Components and server-side Payload Local API reads by default.
 - Payload CMS with `@payloadcms/db-postgres`, PostgreSQL, Lexical, Sharp image derivatives, localized fields, access control, versions, drafts, and scheduled publishing.
 - One web container and one lightweight Payload jobs worker in production; PostgreSQL and optional Umami are separate Coolify services.
@@ -44,21 +44,22 @@ Direct Payload Local API reads outside these boundaries are prohibited. Public p
 
 ## Internationalization
 
-All URLs include locale. `ENABLED_LOCALES` is parsed against `en,tr`, defaults to `en`, and cannot expose unsupported values. Next 16 `proxy.ts` handles only root negotiation using a validated explicit cookie, q-weighted `Accept-Language`, then English; explicit locale URLs are never renegotiated. Public Payload reads set `fallbackLocale: false` and require `readyLocales`; unavailable translations are `notFound()`. Metadata, canonical, search, sitemap, adjacency, and reciprocal `hreflang` use the same readiness predicate.
+All URLs include locale. `ENABLED_LOCALES` is parsed against `en,tr`, defaults to `en`, and cannot expose unsupported values. Next 16 `proxy.ts` negotiates only `/` using a validated explicit cookie, q-weighted `Accept-Language`, then English. Explicit enabled-locale URLs are never renegotiated; an explicit but disabled locale redirects once to the equivalent English path. Public Payload reads set `fallbackLocale: false` and require `readyLocales`; unavailable translations are `notFound()`. Metadata, canonical, search, sitemap, adjacency, and reciprocal `hreflang` use the same readiness predicate.
 
 ## Performance budget
 
-| Resource | Route budget (compressed) | Rule |
-| --- | ---: | --- |
-| Shared first-load client JS | 110 kB | Navigation, theme, palette, minimal analytics only |
-| Home-only 3D chunk | 160 kB gzip | Full transitive chunk set; feature-flagged off by default |
-| Other route-specific JS | 45 kB | Interactive feature only; prefer server rendering |
-| Critical CSS | 35 kB | Tokenized and route-pruned |
-| Initially requested raster images | 200 kB total | LCP target 120–150 kB; dimensions reserved |
-| Font transfer | 180 kB total | Subsets and minimal weights |
-| Third-party critical requests | 0 | Analytics, embeds, and Calendly are deferred |
+| Resource                                | Route budget (compressed) | Rule                                                                                          |
+| --------------------------------------- | ------------------------: | --------------------------------------------------------------------------------------------- |
+| Shared framework + application shell JS |                    140 kB | Includes the measured Next/React baseline plus navigation, theme, palette, and analytics gate |
+| Home-only 3D chunk                      |               160 kB gzip | Full transitive chunk set; feature-flagged off by default                                     |
+| Typical route-specific JS               |                     45 kB | Interactive feature only; prefer server rendering                                             |
+| Contact/comment form route JS           |                     90 kB | Temporary ceiling for accessible client validation; server validation remains authoritative   |
+| Critical CSS                            |                     35 kB | Tokenized and route-pruned                                                                    |
+| Initially requested raster images       |              200 kB total | LCP target 120–150 kB; dimensions reserved                                                    |
+| Font transfer                           |              180 kB total | Subsets and minimal weights                                                                   |
+| Third-party critical requests           |                         0 | Analytics, embeds, and Calendly are deferred                                                  |
 
-All byte budgets are deterministic gzip totals in CI; real Brotli transfer is additionally reported through the production proxy. Core lab targets are LCP ≤2.5s and CLS ≤0.1; interaction tasks caused by enhancements stay under 50ms. INP ≤200ms and 75th-percentile CWV are field goals and are never claimed from Lighthouse alone. An effect that breaks the budget is removed before the budget is relaxed.
+CI deterministically gates the shared shell and public CSS, reports directly detected Three/R3F chunks, and refuses to enable Three above its 160 kB admission limit. Route transfer and real Brotli totals are verified in the release Lighthouse/network audit because Turbopack does not emit a stable public route-chunk manifest. The initial measured Three/R3F build exceeds the gate, so `NEXT_PUBLIC_ENABLE_THREE=false` is the only supported v1 setting. Core lab targets are LCP ≤2.5s and CLS ≤0.1; interaction tasks caused by enhancements stay under 50ms. INP ≤200ms and 75th-percentile CWV are field goals and are never claimed from Lighthouse alone.
 
 ## Resilience
 

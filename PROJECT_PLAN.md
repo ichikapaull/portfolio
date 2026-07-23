@@ -24,7 +24,7 @@ Three journeys govern page actions: hiring visitors move from work to About/Resu
 
 ### 2. Platform
 
-- Next.js 16.2.10, Payload CMS, PostgreSQL, strict TypeScript, Tailwind, linting, formatting, and tests.
+- Next.js 16.2.11 security patch, Payload CMS, PostgreSQL, strict TypeScript, Tailwind, linting, formatting, and tests.
 - Locale-aware routing with English enabled and Turkish structurally prepared.
 - Payload collections, globals, access control, drafts, versions, scheduling, media, migrations, and seed workflow.
 

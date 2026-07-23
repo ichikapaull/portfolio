@@ -17,7 +17,7 @@ Build and maintain Ilyas Dal's production portfolio, publication, and freelance 
 
 ## Engineering rules
 
-- Next.js 16.2.10 App Router, strict TypeScript, React Server Components by default, npm, Payload CMS, PostgreSQL, and Tailwind CSS.
+- Next.js 16.2.11 App Router (security patch from the requested 16.2.10; see ADR 0011), strict TypeScript, React Server Components by default, npm, Payload CMS, PostgreSQL, and Tailwind CSS.
 - Keep client boundaries small and justified by interaction. Prefer semantic HTML, server data, progressive enhancement, Zod validation, typed queries, and centralized configuration.
 - Payload public reads expose only published content. Only administrators can mutate content, users, media, settings, or moderation state.
 - Contact submissions are validated, Turnstile-checked, rate-limited, emailed, and discarded. Never persist or log their values or attachments.
