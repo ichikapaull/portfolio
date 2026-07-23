@@ -238,7 +238,7 @@ export interface Project {
   slug: string;
   shortSummary: string;
   longSummary?: string | null;
-  projectStage: 'in-development' | 'ongoing' | 'completed' | 'paused' | 'company';
+  projectStage: 'in-development' | 'ongoing' | 'completed' | 'paused' | 'company' | 'unspecified';
   startDate?: string | null;
   completionDate?: string | null;
   role: string;
@@ -394,7 +394,8 @@ export interface Project {
   } | null;
   evidence?:
     | {
-        claim: string;
+        value: string;
+        label: string;
         context?: string | null;
         verificationNote?: string | null;
         id?: string | null;
@@ -419,6 +420,15 @@ export interface Project {
   readyLocales: ('en' | 'tr')[];
   cover?: (number | null) | Media;
   gallery?: (number | Media)[] | null;
+  /**
+   * Honest TODOs shown on the public case study. Never replace these with invented material.
+   */
+  missingItems?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
   relatedPosts?: (number | Post)[] | null;
   relatedServices?: (number | Service)[] | null;
   seo?: {
@@ -576,6 +586,10 @@ export interface ExperienceEntry {
   location?: string | null;
   entryType: 'work' | 'internship' | 'product';
   order: number;
+  /**
+   * Mark a locale ready only after every required localized field is complete.
+   */
+  readyLocales: ('en' | 'tr')[];
   public?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -928,7 +942,8 @@ export interface ProjectsSelect<T extends boolean = true> {
   evidence?:
     | T
     | {
-        claim?: T;
+        value?: T;
+        label?: T;
         context?: T;
         verificationNote?: T;
         id?: T;
@@ -949,6 +964,12 @@ export interface ProjectsSelect<T extends boolean = true> {
   readyLocales?: T;
   cover?: T;
   gallery?: T;
+  missingItems?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
   relatedPosts?: T;
   relatedServices?: T;
   seo?:
@@ -1072,6 +1093,7 @@ export interface ExperienceEntriesSelect<T extends boolean = true> {
   location?: T;
   entryType?: T;
   order?: T;
+  readyLocales?: T;
   public?: T;
   updatedAt?: T;
   createdAt?: T;

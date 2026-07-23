@@ -1,33 +1,63 @@
-'use client'
+function flowNodes(source: string) {
+  const labels = new Map<string, string>();
+  const expression =
+    /([A-Za-z][\w-]*)\s*(?:\[([^\]]+)\]|\(([^)]+)\)|\{([^}]+)\})/g;
 
-import { useEffect, useState } from 'react'
+  for (const match of source.matchAll(expression)) {
+    const id = match[1];
+    const label = (match[2] ?? match[3] ?? match[4] ?? id)
+      ?.replace(/^\(|\)$/g, "")
+      .trim();
+    if (id && label && !labels.has(id)) labels.set(id, label);
+  }
 
-export function MermaidDiagram({ source, title, description }: { source: string; title: string; description: string }) {
-  const [imageUrl, setImageUrl] = useState<string | null>(null)
-  const [failed, setFailed] = useState(source.length > 12000)
+  return [...labels.entries()].map(([id, label]) => ({ id, label }));
+}
 
-  useEffect(() => {
-    if (source.length > 12000) return
-    let disposed = false
-    let objectUrl: string | null = null
-    void import('mermaid').then(async ({ default: mermaid }) => {
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', htmlLabels: false, logLevel: 'fatal', theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral' })
-      const id = `mermaid-${crypto.randomUUID()}`
-      const rendered = await mermaid.render(id, source)
-      if (disposed) return
-      objectUrl = URL.createObjectURL(new Blob([rendered.svg], { type: 'image/svg+xml' }))
-      setImageUrl(objectUrl)
-    }).catch(() => { if (!disposed) setFailed(true) })
-    return () => { disposed = true; if (objectUrl) URL.revokeObjectURL(objectUrl) }
-  }, [source])
+export function MermaidDiagram({
+  source,
+  title,
+  description,
+}: {
+  source: string;
+  title: string;
+  description: string;
+}) {
+  const nodes =
+    source.length <= 12000 &&
+    /^\s*(?:flowchart|graph)\s+(?:LR|RL|TB|TD|BT)/i.test(source)
+      ? flowNodes(source)
+      : [];
 
   return (
-    <figure className="mermaid-figure">
-      <figcaption><strong>{title}</strong><span>{description}</span></figcaption>
-      {/* A generated Blob URL cannot use Next Image optimization. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      {imageUrl && !failed ? <img src={imageUrl} alt={description} /> : <div className="diagram-fallback"><span>{failed ? 'Diagram unavailable' : 'Preparing diagram…'}</span><pre>{source}</pre></div>}
-      <details><summary>View diagram source</summary><pre>{source}</pre></details>
+    <figure className="mermaid-figure" aria-label={description}>
+      <figcaption>
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </figcaption>
+      {nodes.length > 0 ? (
+        <ol
+          className="diagram-flow"
+          tabIndex={0}
+          aria-label={`${title}: horizontally scrollable diagram steps`}
+        >
+          {nodes.map((node) => (
+            <li key={node.id}>
+              <small>{node.id}</small>
+              <span>{node.label}</span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div className="diagram-fallback">
+          <span>Text diagram</span>
+          <pre>{source}</pre>
+        </div>
+      )}
+      <details>
+        <summary>View Mermaid source</summary>
+        <pre>{source}</pre>
+      </details>
     </figure>
-  )
+  );
 }
