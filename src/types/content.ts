@@ -85,7 +85,13 @@ export type Post = {
     | "Tutorial"
     | "Case Study"
     | "Personal Note"
-    | "Build Log";
+    | "Build Log"
+    | "Makale"
+    | "Deneme"
+    | "Rehber"
+    | "Vaka Çalışması"
+    | "Kişisel Not"
+    | "Geliştirme Günlüğü";
   category: string;
   tags: string[];
   readingMinutes: number;

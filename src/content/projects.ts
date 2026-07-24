@@ -5,17 +5,17 @@ export const projects: Project[] = [
     slug: "mentora",
     title: "Mentora",
     summary:
-      "An AI-supported education platform designed around the work of students, teachers, schools, and administrators.",
+      "Öğrenci, öğretmen, okul ve yöneticilerin gerçek iş akışları etrafında tasarlanan yapay zekâ destekli eğitim platformu.",
     longSummary:
-      "Mentora explores how assignments, explanations, visual question help, student conversations, teacher workflows, institution administration, and personalized learning can become one coherent product rather than a bundle of disconnected AI features.",
+      "Mentora; ödevleri, konu anlatımını, görsel soru yardımını, öğrenci sohbetlerini, öğretmen iş akışlarını, kurum yönetimini ve kişiselleştirilmiş öğrenmeyi birbirinden kopuk özellikler yerine tek bir ürün sistemi olarak ele alıyor.",
     stage: "in-development",
-    stageLabel: "In development",
-    role: "Founder, product designer, and full-stack developer",
+    stageLabel: "Geliştirme aşamasında",
+    role: "Kurucu, ürün tasarımcısı ve full-stack geliştirici",
     problem:
-      "Education software often adds intelligence at the surface while leaving the real school workflow fragmented. Students, teachers, and administrators need different views of the same learning system—and every AI interaction needs context, boundaries, and a useful next step.",
+      "Eğitim yazılımları çoğu zaman zekâyı yüzeye eklerken okulun asıl iş akışını parçalı bırakıyor. Öğrenci, öğretmen ve yöneticiler aynı öğrenme sisteminin farklı görünümlerine ihtiyaç duyuyor; her yapay zekâ etkileşimi de bağlama, sınırlara ve anlamlı bir sonraki adıma ihtiyaç duyuyor.",
     solution:
-      "Design the platform from the workflow outward: connect learning tasks, assistance, teacher judgment, and institution operations through shared product primitives, then add AI only where it makes the work clearer or more personal.",
-    capabilities: ["AI", "Web Products", "Digital Systems"],
+      "Platformu iş akışından dışarı doğru tasarlamak: öğrenme görevlerini, desteği, öğretmen değerlendirmesini ve kurum operasyonlarını ortak ürün temelleriyle bağlamak; yapay zekâyı yalnızca işi daha açık veya kişisel hale getirdiği yere eklemek.",
+    capabilities: ["Yapay zekâ", "Web ürünleri", "Dijital sistemler"],
     stack: [],
     theme: "mentora",
     featured: true,
@@ -23,74 +23,74 @@ export const projects: Project[] = [
     overview: [
       {
         id: "product-frame",
-        title: "The product frame",
+        title: "Ürün çerçevesi",
         paragraphs: [
-          "The hard part is not generating an answer. It is deciding what the student needs now, what the teacher should remain responsible for, and how the institution can manage the system without creating more work.",
-          "Mentora is being shaped as a school product with several connected actors, not as a chatbot with an education skin.",
+          "Zor olan bir yanıt üretmek değil; öğrencinin o anda neye ihtiyaç duyduğuna, öğretmenin hangi sorumluluğu koruması gerektiğine ve kurumun sistemi yeni bir iş yükü yaratmadan nasıl yöneteceğine karar vermek.",
+          "Mentora, eğitim görünümü verilmiş bir sohbet botu olarak değil; birbiriyle bağlantılı farklı aktörleri olan bir okul ürünü olarak şekilleniyor.",
         ],
       },
       {
         id: "current-scope",
-        title: "Current scope",
+        title: "Mevcut kapsam",
         paragraphs: [
-          "The current product direction brings several school workflows into one deliberately connected system.",
+          "Bugünkü ürün yönü, çeşitli okul iş akışlarını bilinçli biçimde birbirine bağlanan tek bir sistemde topluyor.",
         ],
         bullets: [
-          "Assignments and topic explanations",
-          "Visual question assistance and student conversations",
-          "Teacher review and workflow support",
-          "Institution administration",
-          "Personalized learning paths with explicit human oversight",
+          "Ödevler ve konu anlatımları",
+          "Görsel soru desteği ve öğrenci sohbetleri",
+          "Öğretmen değerlendirmesi ve iş akışı desteği",
+          "Kurum yönetimi",
+          "Açık insan denetimine sahip kişiselleştirilmiş öğrenme yolları",
         ],
       },
     ],
     technical: [
       {
         id: "system-boundaries",
-        title: "System boundaries before model choice",
+        title: "Model seçiminden önce sistem sınırları",
         paragraphs: [
-          "The architecture begins with identity, school context, permissions, learning records, and auditable actions. Model providers are replaceable integrations behind those boundaries—not the center of the domain.",
-          "That choice keeps product decisions legible when models, costs, or policies change.",
+          "Mimari; kimlik, okul bağlamı, yetkiler, öğrenme kayıtları ve denetlenebilir eylemlerle başlıyor. Model sağlayıcıları, alanın merkezi değil bu sınırların arkasındaki değiştirilebilir entegrasyonlar.",
+          "Bu tercih; modeller, maliyetler veya politikalar değiştiğinde ürün kararlarının okunabilir kalmasını sağlıyor.",
         ],
       },
       {
         id: "responsible-assistance",
-        title: "Assistance with a visible handoff",
+        title: "Görünür devir noktası olan destek",
         paragraphs: [
-          "AI output needs a clear relationship to the original task and an escalation path to teacher judgment. The experience is designed to explain, prompt, and support—not silently replace the people responsible for learning.",
+          "Yapay zekâ çıktısının asıl görevle açık bir ilişkisi ve öğretmen değerlendirmesine uzanan bir yolu olmalı. Deneyim; öğrenmeden sorumlu kişilerin yerini sessizce almak yerine açıklamak, yönlendirmek ve desteklemek için tasarlanıyor.",
         ],
       },
       {
         id: "next",
-        title: "What comes next",
+        title: "Sırada ne var?",
         paragraphs: [
-          "The next milestones are product validation, narrowing the first institution workflow, and replacing the visual placeholders on this case study with approved product material.",
+          "Sonraki adımlar; ürün doğrulaması, ilk kurum iş akışının daraltılması ve bu vaka çalışmasındaki yer tutucuların onaylanmış ürün materyalleriyle değiştirilmesi.",
         ],
       },
     ],
     missing: [
-      "Approved product screenshots",
-      "Verified product dates",
-      "Repository URL",
-      "Live URL",
-      "Validated outcome metrics",
+      "Onaylanmış ürün ekranları",
+      "Doğrulanmış ürün tarihleri",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
+      "Doğrulanmış sonuç metrikleri",
     ],
   },
   {
     slug: "qr-menu-system",
-    title: "QR Menu System",
+    title: "QR Menü Sistemi",
     summary:
-      "A practical restaurant menu system that moved from a repeatable operational problem into real use.",
+      "Tekrarlanan operasyonel bir problemden yola çıkıp gerçek kullanıma ulaşan pratik restoran menü sistemi.",
     longSummary:
-      "The system gave restaurants a straightforward way to maintain a digital menu that guests could reach from the table, while keeping day-to-day updates manageable.",
+      "Sistem, restoranların masadan kolayca erişilebilen dijital menülerini günlük güncellemeleri yönetilebilir tutarak sunmasını sağladı.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Product and full-stack development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Ürün ve full-stack geliştirme",
     problem:
-      "Printed menus age quickly. Prices, availability, and content change, but the update process is slow and operationally awkward.",
+      "Basılı menüler hızla güncelliğini kaybediyor. Fiyatlar, ürün bulunabilirliği ve içerik değişirken güncelleme süreci yavaş ve operasyonel olarak zahmetli kalıyor.",
     solution:
-      "Build a focused digital menu workflow around quick access, readable mobile presentation, and maintainable restaurant content.",
-    capabilities: ["Web Products", "Digital Systems"],
+      "Hızlı erişim, okunabilir mobil sunum ve yönetilebilir restoran içeriği etrafında odaklı bir dijital menü akışı geliştirmek.",
+    capabilities: ["Web ürünleri", "Dijital sistemler"],
     stack: [],
     theme: "signal",
     featured: true,
@@ -98,59 +98,59 @@ export const projects: Project[] = [
     evidence: [
       {
         value: "84",
-        label: "restaurants",
-        context: "The QR menu system was used across 84 restaurants.",
+        label: "restoran",
+        context: "QR menü sistemi 84 restoranda kullanıldı.",
       },
     ],
     overview: [
       {
         id: "proof",
-        title: "Useful at operating scale",
+        title: "Operasyon ölçeğinde fayda",
         paragraphs: [
-          "The most important result is concrete: the system was used across 84 restaurants. That number is presented as a verified usage fact, not as a claim about revenue, retention, or current activity.",
+          "En önemli sonuç somut: sistem 84 restoranda kullanıldı. Bu sayı gelir, devamlılık veya güncel faaliyet iddiası değil; doğrulanmış bir kullanım bilgisidir.",
         ],
       },
     ],
     technical: [
       {
         id: "practical-system",
-        title: "A practical system first",
+        title: "Önce pratik bir sistem",
         paragraphs: [
-          "The product had to work on ordinary phones, load quickly at the table, and make content updates less difficult for the operator. Those constraints mattered more than adding feature breadth.",
+          "Ürün sıradan telefonlarda çalışmalı, masada hızla yüklenmeli ve operatörün içerik güncellemesini kolaylaştırmalıydı. Bu kısıtlar özellik sayısını artırmaktan daha önemliydi.",
         ],
       },
       {
         id: "lesson",
-        title: "The lesson",
+        title: "Çıkarım",
         paragraphs: [
-          "A narrow product can still contain deep systems work: content structure, multi-tenant boundaries, deployment reliability, device constraints, and a user experience that has only seconds to make sense.",
+          "Dar kapsamlı bir ürün de derin sistem çalışması içerebilir: içerik yapısı, çok kiracılı sınırlar, deployment güvenilirliği, cihaz kısıtları ve saniyeler içinde anlaşılması gereken kullanıcı deneyimi.",
         ],
       },
     ],
     missing: [
-      "Product screenshots",
-      "Current project status",
-      "Technical stack details",
-      "Verified dates",
-      "Repository URL",
-      "Live URL",
+      "Ürün ekranları",
+      "Güncel proje durumu",
+      "Teknik yığın detayları",
+      "Doğrulanmış tarihler",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
     ],
   },
   {
     slug: "stackon",
     title: "StackON",
     summary:
-      "The software company I founded and operate for product development and selected client work.",
+      "Ürün geliştirme ve seçili müşteri işleri için kurduğum ve yönettiğim yazılım şirketi.",
     longSummary:
-      "StackON is the company context around my software and product-building work. It supports international freelance and product engagements without pretending there is a large team behind the name.",
+      "StackON, yazılım ve ürün geliştirme çalışmalarımın şirket bağlamıdır. İsmin arkasında büyük bir ekip varmış gibi davranmadan uluslararası freelance ve ürün işlerini destekler.",
     stage: "company",
-    stageLabel: "Company",
-    role: "Founder and developer",
+    stageLabel: "Şirket",
+    role: "Kurucu ve geliştirici",
     problem:
-      "Product work sometimes needs a company surface for clear delivery, continuity, and collaboration.",
+      "Ürün işleri bazen net teslim, devamlılık ve iş birliği için bir şirket yüzeyine ihtiyaç duyar.",
     solution:
-      "Operate a focused software company connected directly to my personal practice and standards.",
-    capabilities: ["Web Products", "Digital Systems", "Automation"],
+      "Kişisel çalışma pratiğim ve standartlarımla doğrudan bağlantılı, odaklı bir yazılım şirketi yürütmek.",
+    capabilities: ["Web ürünleri", "Dijital sistemler", "Otomasyon"],
     stack: [],
     theme: "stackon",
     featured: true,
@@ -158,42 +158,42 @@ export const projects: Project[] = [
     overview: [
       {
         id: "relationship",
-        title: "Directly connected",
+        title: "Doğrudan bağlantılı",
         paragraphs: [
-          "StackON is founded and operated by me. It is not presented as a separate large agency or used to hide who is doing the work.",
+          "StackON'u ben kurdum ve yönetiyorum. Büyük bir ajans gibi sunulmuyor; işi kimin yaptığı gizlenmiyor.",
         ],
       },
     ],
     technical: [
       {
         id: "operating-model",
-        title: "Operating model",
+        title: "Çalışma modeli",
         paragraphs: [
-          "Engagements are shaped around the problem: a focused automation, an MVP, or a longer custom product partnership.",
+          "İş birlikleri probleme göre şekillenir: odaklı bir otomasyon, bir MVP veya daha uzun süreli özel ürün ortaklığı.",
         ],
       },
     ],
     missing: [
-      "Approved StackON brand assets",
-      "Verified company URL",
-      "Company history details",
+      "Onaylanmış StackON marka varlıkları",
+      "Doğrulanmış şirket bağlantısı",
+      "Şirket geçmişi detayları",
     ],
   },
   {
     slug: "resumeup",
     title: "ResuMeUp",
     summary:
-      "An AI-assisted résumé builder designed around ATS-aware editing and a guided creation workflow.",
+      "ATS odaklı düzenleme ve yönlendirmeli oluşturma akışı etrafında tasarlanan yapay zekâ destekli özgeçmiş aracı.",
     longSummary:
-      "A product direction connecting a résumé wizard, structured editing, ATS feedback, and cover-letter assistance.",
+      "Özgeçmiş sihirbazını, yapılandırılmış düzenlemeyi, ATS geri bildirimini ve ön yazı desteğini tek akışta birleştiren ürün yönü.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Full-stack product development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Full-stack ürün geliştirme",
     problem:
-      "Résumé tools often separate content guidance, formatting, and ATS feedback into disconnected steps.",
+      "Özgeçmiş araçları içerik yönlendirmesini, biçimlendirmeyi ve ATS geri bildirimini çoğunlukla kopuk adımlara ayırıyor.",
     solution:
-      "Bring guided creation, rich editing, scoring, and assistance into one product flow.",
-    capabilities: ["AI", "Web Products"],
+      "Yönlendirmeli oluşturma, zengin düzenleme, puanlama ve desteği tek ürün akışında buluşturmak.",
+    capabilities: ["Yapay zekâ", "Web ürünleri"],
     stack: [
       "Next.js",
       "TypeScript",
@@ -209,45 +209,45 @@ export const projects: Project[] = [
     overview: [
       {
         id: "flow",
-        title: "One guided flow",
+        title: "Tek yönlendirmeli akış",
         paragraphs: [
-          "The intended experience connects a résumé wizard, TipTap editing, ATS scoring, and cover-letter generation without making the model the product.",
+          "Hedeflenen deneyim; özgeçmiş sihirbazını, TipTap düzenlemesini, ATS puanlamasını ve ön yazı üretimini, modeli ürünün kendisi haline getirmeden bağlıyor.",
         ],
       },
     ],
     technical: [
       {
         id: "stack",
-        title: "Known architecture",
+        title: "Bilinen mimari",
         paragraphs: [
-          "The known stack uses Next.js and TypeScript with Drizzle and Neon for data, Kinde for identity, TipTap for editing, and provider-flexible AI integration.",
+          "Bilinen yığın; Next.js ve TypeScript'i, veri için Drizzle ve Neon'u, kimlik için Kinde'ı, düzenleme için TipTap'i ve sağlayıcıdan bağımsız yapay zekâ entegrasyonunu kullanıyor.",
         ],
       },
     ],
     missing: [
-      "Current status confirmation",
-      "Screenshots",
-      "Dates",
-      "Repository URL",
-      "Live URL",
-      "Verified results",
+      "Güncel durum",
+      "Ekranlar",
+      "Tarihler",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
+      "Doğrulanmış sonuçlar",
     ],
   },
   {
     slug: "skillforge",
     title: "SkillForge",
     summary:
-      "A learning management system built across a Node.js, MongoDB, and Vue stack.",
+      "Node.js, MongoDB ve Vue ile geliştirilen öğrenme yönetim sistemi.",
     longSummary:
-      "A product exploration in organizing learning material, users, and progress through a full-stack learning system.",
+      "Öğrenme materyallerini, kullanıcıları ve ilerlemeyi full-stack bir sistemde düzenleyen ürün çalışması.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Full-stack development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Full-stack geliştirme",
     problem:
-      "Learning programs need a dependable structure for material, participation, and progression.",
+      "Öğrenme programları; materyal, katılım ve ilerleme için güvenilir bir yapıya ihtiyaç duyar.",
     solution:
-      "Create a focused learning management system across a JavaScript application stack.",
-    capabilities: ["Web Products"],
+      "JavaScript uygulama yığını üzerinde odaklı bir öğrenme yönetim sistemi oluşturmak.",
+    capabilities: ["Web ürünleri"],
     stack: ["Node.js", "MongoDB", "Vue"],
     theme: "graphite",
     featured: false,
@@ -255,45 +255,44 @@ export const projects: Project[] = [
     overview: [
       {
         id: "scope",
-        title: "Product scope",
+        title: "Ürün kapsamı",
         paragraphs: [
-          "SkillForge is retained as evidence of working across frontend, backend, data modeling, and learning-product concerns.",
+          "SkillForge; frontend, backend, veri modelleme ve öğrenme ürünü konularında uçtan uca çalışmanın bir örneği olarak yer alıyor.",
         ],
       },
     ],
     technical: [
       {
         id: "known-stack",
-        title: "Known stack",
+        title: "Bilinen yığın",
         paragraphs: [
-          "Node.js, MongoDB, and Vue form the verified technical outline. Deeper implementation claims remain withheld until the source material is reviewed.",
+          "Node.js, MongoDB ve Vue doğrulanmış teknik çerçeveyi oluşturuyor. Daha derin uygulama iddiaları kaynak materyal incelenene kadar paylaşılmıyor.",
         ],
       },
     ],
     missing: [
-      "Detailed description",
-      "Features",
-      "Dates",
-      "Screenshots",
-      "Repository URL",
-      "Live URL",
+      "Detaylı açıklama",
+      "Özellikler",
+      "Tarihler",
+      "Ekranlar",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
     ],
   },
   {
     slug: "sentora",
     title: "Sentora",
-    summary:
-      "A Linux server monitoring project with a SaaS-oriented product direction.",
+    summary: "SaaS yönelimli bir Linux sunucu izleme projesi.",
     longSummary:
-      "Sentora connects infrastructure visibility with the questions a maintainable monitoring product needs to answer.",
+      "Sentora, altyapı görünürlüğünü sürdürülebilir bir izleme ürününün yanıtlaması gereken sorularla birleştiriyor.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Product and systems development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Ürün ve sistem geliştirme",
     problem:
-      "Server state is only useful when signals become understandable operational decisions.",
+      "Sunucu durumu, sinyaller anlaşılır operasyon kararlarına dönüştüğünde değerlidir.",
     solution:
-      "Explore a monitoring product that makes Linux system signals useful to operators.",
-    capabilities: ["Digital Systems", "Web Products"],
+      "Linux sistem sinyallerini operatörler için anlamlı kılan bir izleme ürünü araştırmak.",
+    capabilities: ["Dijital sistemler", "Web ürünleri"],
     stack: ["Linux"],
     theme: "steel",
     featured: false,
@@ -301,45 +300,45 @@ export const projects: Project[] = [
     overview: [
       {
         id: "direction",
-        title: "Direction",
+        title: "Yön",
         paragraphs: [
-          "The project brings infrastructure knowledge into a product frame rather than treating metrics as a dashboard decoration.",
+          "Proje, metrikleri dashboard süsü olarak kullanmak yerine altyapı bilgisini ürün çerçevesine taşıyor.",
         ],
       },
     ],
     technical: [
       {
         id: "boundary",
-        title: "Known boundary",
+        title: "Bilinen sınır",
         paragraphs: [
-          "Only the Linux monitoring and SaaS-oriented direction are currently verified. Architecture details remain intentionally provisional.",
+          "Şimdilik yalnızca Linux izleme ve SaaS yönü doğrulanmış durumda. Mimari ayrıntılar bilinçli olarak geçici tutuluyor.",
         ],
       },
     ],
     missing: [
-      "Feature scope",
-      "Architecture",
-      "Dates",
-      "Screenshots",
-      "Repository URL",
-      "Live URL",
+      "Özellik kapsamı",
+      "Mimari",
+      "Tarihler",
+      "Ekranlar",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
     ],
   },
   {
     slug: "taskmon-remotemetrics",
     title: "TaskMon / RemoteMetrics",
     summary:
-      "A remote-work metrics product exploring how teams can make distributed work visible without reducing people to surveillance data.",
+      "Dağıtık ekiplerin çalışmasını gözetim verisine indirgemeden görünür kılmayı araştıran uzaktan çalışma metrikleri ürünü.",
     longSummary:
-      "The project-specific line is “Distance Works, Data Proves.” The broader product challenge is deciding which signals help a remote team and which merely create noise or intrusive oversight.",
+      "Projeye özgü yaklaşım, ekip için hangi sinyallerin faydalı olduğunu ve hangilerinin yalnızca gürültü ya da müdahaleci denetim yarattığını sorguluyor.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Product and full-stack development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Ürün ve full-stack geliştirme",
     problem:
-      "Distributed teams need evidence of progress, but simplistic monitoring can damage trust and misrepresent work.",
+      "Dağıtık ekipler ilerlemeye dair kanıta ihtiyaç duyar; ancak basit izleme yöntemleri güveni zedeleyip işi yanlış temsil edebilir.",
     solution:
-      "Explore useful, bounded remote-work signals around tasks and outcomes.",
-    capabilities: ["Web Products", "Digital Systems"],
+      "Görevler ve sonuçlar etrafında faydalı, sınırlı uzaktan çalışma sinyallerini araştırmak.",
+    capabilities: ["Web ürünleri", "Dijital sistemler"],
     stack: [],
     theme: "signal",
     featured: false,
@@ -347,46 +346,46 @@ export const projects: Project[] = [
     overview: [
       {
         id: "principle",
-        title: "Distance Works, Data Proves.",
+        title: "Mesafe işler, veri kanıtlar.",
         paragraphs: [
-          "This is project-specific copy, not a slogan for the personal site. It frames a product tension between useful evidence and intrusive measurement.",
+          "Bu, kişisel site sloganı değil projeye özgü bir ifade. Faydalı kanıt ile müdahaleci ölçüm arasındaki ürün gerilimini çerçeveliyor.",
         ],
       },
     ],
     technical: [
       {
         id: "guardrail",
-        title: "A product guardrail",
+        title: "Bir ürün ilkesi",
         paragraphs: [
-          "Metrics should support a decision. Collecting data without a defined decision produces cost, mistrust, and misleading precision.",
+          "Metrikler bir kararı desteklemeli. Tanımlı karar olmadan veri toplamak maliyet, güvensizlik ve yanıltıcı kesinlik üretir.",
         ],
       },
     ],
     missing: [
-      "Final project name",
-      "Current status",
-      "Feature scope",
-      "Stack",
-      "Dates",
-      "Screenshots",
-      "URLs",
+      "Nihai proje adı",
+      "Güncel durum",
+      "Özellik kapsamı",
+      "Teknik yığın",
+      "Tarihler",
+      "Ekranlar",
+      "Bağlantılar",
     ],
   },
   {
     slug: "vaultgate",
     title: "VaultGate",
     summary:
-      "A secrets gateway project focused on making sensitive configuration access explicit and controllable.",
+      "Hassas yapılandırma erişimini açık ve kontrol edilebilir kılmaya odaklanan secrets gateway projesi.",
     longSummary:
-      "VaultGate approaches secrets as a system boundary: identity, controlled retrieval, auditability, and safe application integration.",
+      "VaultGate, secrets yönetimine sistem sınırı olarak yaklaşıyor: kimlik, kontrollü erişim, denetlenebilirlik ve güvenli uygulama entegrasyonu.",
     stage: "unspecified",
-    stageLabel: "Status not supplied",
-    role: "Systems and backend development",
+    stageLabel: "Durum bilgisi bekleniyor",
+    role: "Sistem ve backend geliştirme",
     problem:
-      "Secrets spread easily across environment files, pipelines, logs, and developer machines when access has no deliberate boundary.",
+      "Erişim bilinçli bir sınırla yönetilmediğinde secrets; ortam dosyalarına, pipeline'lara, loglara ve geliştirici makinelerine kolayca yayılır.",
     solution:
-      "Explore a gateway that centralizes controlled application access to secrets.",
-    capabilities: ["Digital Systems", "Automation"],
+      "Uygulamaların secrets erişimini kontrollü biçimde merkezileştiren bir gateway yaklaşımını araştırmak.",
+    capabilities: ["Dijital sistemler", "Otomasyon"],
     stack: [],
     theme: "vault",
     featured: false,
@@ -394,28 +393,28 @@ export const projects: Project[] = [
     overview: [
       {
         id: "boundary",
-        title: "A deliberate boundary",
+        title: "Bilinçli bir sınır",
         paragraphs: [
-          "The product idea treats retrieval policy, identity, and auditability as the core—not a decorative vault interface.",
+          "Ürün fikri, dekoratif bir kasa arayüzünü değil erişim politikasını, kimliği ve denetlenebilirliği merkeze alıyor.",
         ],
       },
     ],
     technical: [
       {
         id: "unknowns",
-        title: "Open architecture questions",
+        title: "Açık mimari sorular",
         paragraphs: [
-          "The public case study stays intentionally narrow until the threat model, key lifecycle, and implementation details can be verified.",
+          "Tehdit modeli, anahtar yaşam döngüsü ve uygulama ayrıntıları doğrulanana kadar kamuya açık vaka çalışması bilinçli olarak dar tutuluyor.",
         ],
       },
     ],
     missing: [
-      "Architecture details",
-      "Threat model",
-      "Dates",
-      "Screenshots",
-      "Repository URL",
-      "Live URL",
+      "Mimari detayları",
+      "Tehdit modeli",
+      "Tarihler",
+      "Ekranlar",
+      "Repository bağlantısı",
+      "Canlı ürün bağlantısı",
     ],
   },
 ];

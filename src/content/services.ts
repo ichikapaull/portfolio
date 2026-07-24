@@ -3,101 +3,101 @@ import type { Engagement, Service } from "@/types/content";
 export const services: Service[] = [
   {
     slug: "ai-saas",
-    title: "AI-powered SaaS development",
+    title: "Yapay zekâ destekli SaaS geliştirme",
     summary:
-      "AI-assisted products built around a real workflow, clear boundaries, and a maintainable full-stack system.",
+      "Gerçek bir iş akışı, açık sınırlar ve sürdürülebilir bir full-stack sistem etrafında kurulan yapay zekâ destekli ürünler.",
   },
   {
     slug: "automation",
-    title: "Business process automation",
+    title: "İş süreçleri otomasyonu",
     summary:
-      "Focused automation for repetitive operations, integrations, internal tools, and handoffs that should not stay manual.",
+      "Tekrarlanan operasyonlar, entegrasyonlar, iç araçlar ve manuel kalmaması gereken iş akışları için odaklı otomasyonlar.",
   },
   {
     slug: "ai-integrations",
-    title: "AI integrations",
+    title: "Yapay zekâ entegrasyonları",
     summary:
-      "Provider-flexible AI capabilities added where they improve an existing product or decision process.",
+      "Mevcut bir ürünü ya da karar sürecini gerçekten iyileştirdiği yerde, sağlayıcıdan bağımsız yapay zekâ yetenekleri.",
   },
   {
     slug: "custom-web",
-    title: "Custom web applications",
+    title: "Özel web uygulamaları",
     summary:
-      "Product-oriented web software across frontend, backend, data, identity, administration, and deployment.",
+      "Frontend, backend, veri, kimlik, yönetim paneli ve deployment dahil ürün odaklı web yazılımları.",
   },
   {
     slug: "saas-mvp",
-    title: "SaaS MVP development",
+    title: "SaaS MVP geliştirme",
     summary:
-      "A validated idea reduced to the smallest useful product loop, then built for real learning rather than a disposable demo.",
+      "Doğrulanmış bir fikri en küçük faydalı ürün döngüsüne indirip, kullan-at bir demo değil gerçek öğrenme için geliştirmek.",
   },
   {
     slug: "landing-pages",
-    title: "Landing pages",
+    title: "Landing page geliştirme",
     summary:
-      "Clear, fast marketing surfaces shaped around the offer, evidence, and the action a visitor should take.",
+      "Teklifi, kanıtı ve ziyaretçinin atması gereken adımı netleştiren hızlı pazarlama yüzeyleri.",
   },
   {
     slug: "admin-dashboards",
-    title: "Admin panels and dashboards",
+    title: "Yönetim panelleri ve dashboard'lar",
     summary:
-      "Operational interfaces that make state, decisions, and responsibility understandable.",
+      "Durumu, kararları ve sorumluluğu anlaşılır kılan operasyonel arayüzler.",
   },
   {
     slug: "api-backend",
-    title: "API and backend development",
+    title: "API ve backend geliştirme",
     summary:
-      "Typed services, data models, integrations, background work, access control, and practical observability.",
+      "Tip güvenli servisler, veri modelleri, entegrasyonlar, arka plan işleri, erişim kontrolü ve gözlemlenebilirlik.",
   },
   {
     slug: "modernization",
-    title: "Existing system modernization",
+    title: "Mevcut sistem modernizasyonu",
     summary:
-      "Incremental work to improve maintainability, performance, security, and user experience without pretending a rewrite is always the answer.",
+      "Her zaman yeniden yazmak gerektiğini varsaymadan; bakım kolaylığı, performans, güvenlik ve kullanıcı deneyimini iyileştirme.",
   },
   {
     slug: "devops",
-    title: "DevOps and deployment",
+    title: "DevOps ve deployment",
     summary:
-      "Containerized delivery, CI, Linux infrastructure, migrations, backups, and an operating model that fits the product.",
+      "Konteyner tabanlı teslim, CI, Linux altyapısı, migration, yedekleme ve ürüne uygun işletim modeli.",
   },
   {
     slug: "consulting",
-    title: "Technical consulting",
+    title: "Teknik danışmanlık",
     summary:
-      "Direct technical and product judgment for teams that need to make a difficult system smaller and clearer.",
+      "Zor bir sistemi küçültmek ve netleştirmek isteyen ekipler için doğrudan teknik ve ürün muhakemesi.",
   },
 ];
 
 export const engagements: Engagement[] = [
   {
     slug: "automation-sprint",
-    title: "Automation Sprint",
-    for: "A focused workflow, integration, or internal-efficiency problem with a clear operational owner.",
+    title: "Otomasyon Sprint'i",
+    for: "Sorumlusu ve operasyonel sınırı belli, odaklı bir iş akışı, entegrasyon veya verimlilik problemi için.",
     outcomes: [
-      "Workflow and constraint map",
-      "A working automation or integration",
-      "Handover and operating notes",
+      "İş akışı ve kısıt haritası",
+      "Çalışan otomasyon veya entegrasyon",
+      "Devir ve işletim notları",
     ],
   },
   {
     slug: "saas-mvp-build",
-    title: "SaaS MVP Build",
-    for: "A founder or small team with a validated problem and a product loop worth testing in software.",
+    title: "SaaS MVP Geliştirme",
+    for: "Doğrulanmış bir problemi ve yazılımla test edilmeye değer bir ürün döngüsü olan kurucu veya küçük ekipler için.",
     outcomes: [
-      "Scope and product decisions",
-      "Full-stack MVP implementation",
-      "Deployment and next-learning plan",
+      "Kapsam ve ürün kararları",
+      "Full-stack MVP uygulaması",
+      "Deployment ve sonraki öğrenme planı",
     ],
   },
   {
     slug: "custom-product-partnership",
-    title: "Custom Product Partnership",
-    for: "A larger or evolving platform that needs sustained product, application, and infrastructure work.",
+    title: "Özel Ürün Ortaklığı",
+    for: "Sürekli ürün, uygulama ve altyapı çalışması gerektiren daha geniş ya da gelişmekte olan platformlar için.",
     outcomes: [
-      "Shared technical direction",
-      "Iterative product delivery",
-      "Maintainable systems and operational continuity",
+      "Ortak teknik yön",
+      "İteratif ürün teslimi",
+      "Sürdürülebilir sistem ve operasyon devamlılığı",
     ],
   },
 ];

@@ -124,7 +124,7 @@ async function upsertUse(label: string, data: Record<string, unknown>) {
     limit: 1,
     depth: 0,
     overrideAccess: true,
-    locale: "en",
+    locale: "tr",
     fallbackLocale: false,
   });
   if (existing.docs[0]) {
@@ -133,7 +133,7 @@ async function upsertUse(label: string, data: Record<string, unknown>) {
       id: existing.docs[0].id,
       data,
       overrideAccess: true,
-      locale: "en",
+      locale: "tr",
     });
     return;
   }
@@ -141,7 +141,7 @@ async function upsertUse(label: string, data: Record<string, unknown>) {
     collection: "uses-entries",
     data,
     overrideAccess: true,
-    locale: "en",
+    locale: "tr",
   });
 }
 
@@ -176,6 +176,10 @@ const capabilityValues = {
   Automation: "automation",
   "Web Products": "web-products",
   "Digital Systems": "digital-systems",
+  "Yapay zekâ": "ai",
+  Otomasyon: "automation",
+  "Web ürünleri": "web-products",
+  "Dijital sistemler": "digital-systems",
 } as const;
 
 for (const project of projects) {
@@ -209,7 +213,7 @@ for (const project of projects) {
     featured: project.featured,
     displayOrder: project.order,
     visualTreatment: project.theme,
-    readyLocales: ["en"],
+    readyLocales: ["tr"],
     missingItems: project.missing.map((item) => ({ item })),
     _status: "published",
   });
@@ -222,6 +226,12 @@ const contentTypeValues = {
   "Case Study": "case-study",
   "Personal Note": "personal-note",
   "Build Log": "build-log",
+  Makale: "article",
+  Deneme: "essay",
+  Rehber: "tutorial",
+  "Vaka Çalışması": "case-study",
+  "Kişisel Not": "personal-note",
+  "Geliştirme Günlüğü": "build-log",
 } as const;
 
 for (const post of posts) {
@@ -235,7 +245,7 @@ for (const post of posts) {
     tags: post.tags.map((tag) => tagIds.get(tag)!).filter(Boolean),
     readingMinutes: post.readingMinutes,
     commentsEnabled: true,
-    readyLocales: ["en"],
+    readyLocales: ["tr"],
     _status: "draft",
   });
 }
@@ -246,7 +256,7 @@ for (const [index, service] of services.entries()) {
     slug: service.slug,
     summary: service.summary,
     entryKind: "service",
-    readyLocales: ["en"],
+    readyLocales: ["tr"],
     enabled: true,
     order: index + 1,
   });
@@ -259,7 +269,7 @@ for (const [index, engagement] of engagements.entries()) {
     summary: engagement.for,
     deliverables: engagement.outcomes.map((item) => ({ item })),
     entryKind: "engagement-model",
-    readyLocales: ["en"],
+    readyLocales: ["tr"],
     enabled: true,
     order: 100 + index,
   });
@@ -286,7 +296,7 @@ for (const [index, [label, category]] of knownUses.entries()) {
   await upsertUse(label, {
     label,
     category,
-    readyLocales: ["en"],
+    readyLocales: ["tr"],
     enabled: true,
     order: index + 1,
   });
@@ -297,13 +307,13 @@ await payload.updateGlobal({
   overrideAccess: true,
   data: {
     siteTitle: "Ilyas Dal",
-    positioning: "Product-Minded Full-Stack Developer",
-    specialization: "AI, Automation, Web Products, and Digital Systems",
+    positioning: "Ürün Odaklı Full-Stack Geliştirici",
+    specialization: "Yapay zekâ, otomasyon, web ürünleri ve dijital sistemler",
     description:
-      "I build software around real problems—from AI-assisted products and business automation to full-stack platforms and infrastructure.",
-    availability: "Available for selected freelance projects.",
+      "Gerçek problemler etrafında çalışan dijital ürünler geliştiriyorum: yapay zekâ destekli ürünlerden iş otomasyonuna, full-stack platformlardan altyapıya.",
+    availability: "Seçili freelance projeler için müsait.",
     contactPrompt:
-      "Have a problem worth solving? Tell me what is not working yet.",
+      "Çözülmeye değer bir problemin mi var? Henüz neyin çalışmadığını anlat.",
     contactEmailDisplay: "ilyasdal@proton.me",
     privacyContact: "ilyasdal@proton.me",
   },
@@ -314,19 +324,19 @@ await payload.updateGlobal({
   overrideAccess: true,
   data: {
     primary: [
-      { route: "projects", label: "Work", enabled: true },
-      { route: "services", label: "Services", enabled: true },
-      { route: "writing", label: "Writing", enabled: true },
-      { route: "about", label: "About", enabled: true },
-      { route: "contact", label: "Contact", enabled: true },
+      { route: "projects", label: "Projeler", enabled: true },
+      { route: "services", label: "Hizmetler", enabled: true },
+      { route: "writing", label: "Yazılar", enabled: true },
+      { route: "about", label: "Hakkımda", enabled: true },
+      { route: "contact", label: "İletişim", enabled: true },
     ],
     secondary: [
-      { route: "now", label: "Now", enabled: true },
-      { route: "resume", label: "Resume", enabled: true },
-      { route: "uses", label: "Uses", enabled: true },
+      { route: "now", label: "Şimdi", enabled: true },
+      { route: "resume", label: "Özgeçmiş", enabled: true },
+      { route: "uses", label: "Kullandıklarım", enabled: true },
       { route: "stackon", label: "StackON", enabled: true },
-      { route: "privacy", label: "Privacy", enabled: true },
-      { route: "comment-policy", label: "Comment policy", enabled: true },
+      { route: "privacy", label: "Gizlilik", enabled: true },
+      { route: "comment-policy", label: "Yorum ilkeleri", enabled: true },
     ],
   },
 });

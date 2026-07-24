@@ -20,23 +20,23 @@ type SearchResult = {
 const text = (value: unknown) => (typeof value === "string" ? value : "");
 
 const pageDescriptions: Record<string, string> = {
-  "/projects": "Selected products and technical case studies.",
-  "/services": "Software services and ways to work together.",
-  "/writing": "Essays, tutorials, build logs, and notes.",
-  "/about": "Approach, background, and product-building perspective.",
-  "/contact": "Start a project conversation by email or form.",
-  "/now": "A manually maintained current working note.",
-  "/resume": "Printable web résumé and verified experience.",
-  "/uses": "Known tools and working environment.",
-  "/stackon": "The software company founded and operated by Ilyas.",
-  "/privacy": "Privacy behavior in plain language.",
-  "/comment-policy": "Moderation and discussion guidelines.",
+  "/projects": "Seçili ürünler ve teknik vaka çalışmaları.",
+  "/services": "Yazılım hizmetleri ve birlikte çalışma biçimleri.",
+  "/writing": "Denemeler, rehberler, geliştirme günlükleri ve notlar.",
+  "/about": "Yaklaşım, çalışma biçimi ve ürün geliştirme bakışı.",
+  "/contact": "E-posta veya form ile bir proje konuşması başlat.",
+  "/now": "Manuel olarak güncellenen çalışma notu.",
+  "/resume": "Yazdırılabilir web özgeçmişi.",
+  "/uses": "Bilinen araçlar ve çalışma ortamı.",
+  "/stackon": "İlyas tarafından kurulan ve yönetilen yazılım şirketi.",
+  "/privacy": "Açık dilde gizlilik davranışı.",
+  "/comment-policy": "Moderasyon ve tartışma ilkeleri.",
 };
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") ?? "").trim().slice(0, 80);
-  const requestedLocale = url.searchParams.get("locale") ?? "en";
+  const requestedLocale = url.searchParams.get("locale") ?? "tr";
   if (!isEnabledLocale(requestedLocale))
     return Response.json(
       { results: [] },
@@ -81,9 +81,9 @@ export async function GET(request: Request) {
     .map((item) => ({
       type: "page",
       title: item.label,
-      description: pageDescriptions[item.href] ?? "Site page",
+      description: pageDescriptions[item.href] ?? "Site sayfası",
       url: `/${locale}${item.href}`,
-      meta: "Page",
+      meta: "Sayfa",
     }));
 
   const repositoryMode = process.env.CONTENT_SOURCE !== "cms";

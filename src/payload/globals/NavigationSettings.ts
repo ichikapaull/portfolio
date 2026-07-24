@@ -3,18 +3,18 @@ import type { GlobalConfig } from "payload";
 import { isAdmin } from "@/payload/access/admin";
 
 const routeOptions = [
-  { label: "Home", value: "home" },
-  { label: "Work", value: "projects" },
-  { label: "Services", value: "services" },
-  { label: "Writing", value: "writing" },
-  { label: "About", value: "about" },
-  { label: "Now", value: "now" },
-  { label: "Resume", value: "resume" },
-  { label: "Uses", value: "uses" },
+  { label: "Ana sayfa", value: "home" },
+  { label: "Projeler", value: "projects" },
+  { label: "Hizmetler", value: "services" },
+  { label: "Yazılar", value: "writing" },
+  { label: "Hakkımda", value: "about" },
+  { label: "Şimdi", value: "now" },
+  { label: "Özgeçmiş", value: "resume" },
+  { label: "Kullandıklarım", value: "uses" },
   { label: "StackON", value: "stackon" },
-  { label: "Contact", value: "contact" },
-  { label: "Privacy", value: "privacy" },
-  { label: "Comment policy", value: "comment-policy" },
+  { label: "İletişim", value: "contact" },
+  { label: "Gizlilik", value: "privacy" },
+  { label: "Yorum ilkeleri", value: "comment-policy" },
 ];
 
 const navigationArray = (name: string, label: string) => ({
@@ -47,8 +47,8 @@ export const NavigationSettings: GlobalConfig = {
     update: isAdmin,
   },
   fields: [
-    navigationArray("primary", "Primary navigation"),
-    navigationArray("secondary", "Secondary navigation"),
+    navigationArray("primary", "Ana navigasyon"),
+    navigationArray("secondary", "İkincil navigasyon"),
   ],
   versions: { max: 20 },
 };

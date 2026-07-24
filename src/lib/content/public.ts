@@ -78,41 +78,37 @@ function section(
 }
 
 const capabilityLabels = {
-  ai: "AI",
-  automation: "Automation",
-  "web-products": "Web Products",
-  "digital-systems": "Digital Systems",
+  ai: "Yapay zekâ",
+  automation: "Otomasyon",
+  "web-products": "Web ürünleri",
+  "digital-systems": "Dijital sistemler",
 } as const;
 
 const stageLabels = {
-  "in-development": "In development",
-  ongoing: "Ongoing",
-  completed: "Delivered",
-  paused: "Paused",
-  company: "Company",
-  unspecified: "Status not supplied",
+  "in-development": "Geliştirme aşamasında",
+  ongoing: "Devam ediyor",
+  completed: "Teslim edildi",
+  paused: "Duraklatıldı",
+  company: "Şirket",
+  unspecified: "Durum bilgisi bekleniyor",
 } as const;
 
 function mapProject(document: CMSProject): Project {
   const overview = [
-    section("context", "Context", document.context),
-    section("research", "Research", document.research),
-    section(
-      "product-decisions",
-      "Product decisions",
-      document.productDecisions,
-    ),
-    section("design-decisions", "Design decisions", document.designDecisions),
+    section("context", "Bağlam", document.context),
+    section("research", "Araştırma", document.research),
+    section("product-decisions", "Ürün kararları", document.productDecisions),
+    section("design-decisions", "Tasarım kararları", document.designDecisions),
   ].filter((value): value is ProjectSection => Boolean(value));
   const technical = [
     section(
       "technical-architecture",
-      "Technical architecture",
+      "Teknik mimari",
       document.technicalArchitecture,
     ),
-    section("challenges", "Challenges", document.challenges),
-    section("lessons", "Lessons", document.lessons),
-    section("future-plans", "Future plans", document.futurePlans),
+    section("challenges", "Zorluklar", document.challenges),
+    section("lessons", "Çıkarımlar", document.lessons),
+    section("future-plans", "Gelecek planları", document.futurePlans),
   ].filter((value): value is ProjectSection => Boolean(value));
 
   return {
@@ -124,8 +120,7 @@ function mapProject(document: CMSProject): Project {
     stageLabel: stageLabels[document.projectStage],
     role: document.role,
     problem: richText(document.problem),
-    solution:
-      richText(document.solution) || "The response is being documented.",
+    solution: richText(document.solution) || "Çözüm belgeleniyor.",
     capabilities: (document.capabilities ?? []).map(
       (value) => capabilityLabels[value],
     ),
@@ -184,7 +179,7 @@ function mapMedia(
 function relationLabel(
   value: number | CMSCategory | CMSTag | null | undefined,
 ) {
-  return typeof value === "object" && value ? value.label : "Uncategorized";
+  return typeof value === "object" && value ? value.label : "Kategorisiz";
 }
 
 function safeId(value: string, fallback: string) {
@@ -223,7 +218,7 @@ function lexicalBlocks(value: LexicalValue): PostBlock[] {
     if (blockType === "callout") {
       blocks.push({
         type: "callout",
-        title: String(fields.title ?? "Note"),
+        title: String(fields.title ?? "Not"),
         text: String(fields.body ?? ""),
       });
     } else if (blockType === "code") {
@@ -238,7 +233,7 @@ function lexicalBlocks(value: LexicalValue): PostBlock[] {
       blocks.push({
         type: "mermaid",
         source: String(fields.source ?? ""),
-        title: String(fields.title ?? "Diagram"),
+        title: String(fields.title ?? "Diyagram"),
         description: String(fields.description ?? ""),
       });
     } else if (
@@ -249,7 +244,7 @@ function lexicalBlocks(value: LexicalValue): PostBlock[] {
         type: "embed",
         provider: fields.provider as "youtube" | "x" | "linkedin",
         resourceId: String(fields.resourceId ?? ""),
-        title: String(fields.title ?? "Embedded publication"),
+        title: String(fields.title ?? "Gömülü yayın"),
         description:
           typeof fields.description === "string"
             ? fields.description
@@ -270,12 +265,12 @@ function lexicalBlocks(value: LexicalValue): PostBlock[] {
 }
 
 const contentTypeLabels = {
-  article: "Article",
-  essay: "Essay",
-  tutorial: "Tutorial",
-  "case-study": "Case Study",
-  "personal-note": "Personal Note",
-  "build-log": "Build Log",
+  article: "Makale",
+  essay: "Deneme",
+  tutorial: "Rehber",
+  "case-study": "Vaka Çalışması",
+  "personal-note": "Kişisel Not",
+  "build-log": "Geliştirme Günlüğü",
 } as const;
 
 function mapPost(document: CMSPost): Post {
@@ -289,10 +284,10 @@ function mapPost(document: CMSPost): Post {
     category: relationLabel(document.category),
     tags: (document.tags ?? [])
       .map(relationLabel)
-      .filter((label) => label !== "Uncategorized"),
+      .filter((label) => label !== "Kategorisiz"),
     readingMinutes: document.readingMinutes ?? 1,
     status: published ? "published" : "draft",
-    statusLabel: published ? "Published" : "Draft preview",
+    statusLabel: published ? "Yayında" : "Taslak önizleme",
     publishedAt: document.publishedAt ?? undefined,
     updatedAt: document.substantivelyUpdatedAt ?? document.updatedAt,
     commentsEnabled: document.commentsEnabled !== false,
