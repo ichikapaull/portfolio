@@ -7,7 +7,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body
         style={{
           fontFamily: "system-ui",
@@ -17,14 +17,13 @@ export default function GlobalError({
         }}
       >
         <main>
-          <p>System error</p>
-          <h1>Something interrupted the page.</h1>
+          <p>Sistem hatası</p>
+          <h1>Bir şey sayfayı yarıda kesti.</h1>
           <p>
-            The error has not exposed its internal detail. You can try once
-            more.
+            Hata, dahili ayrıntılarını göstermedi. Bir kez daha deneyebilirsin.
           </p>
           <button type="button" onClick={reset}>
-            Try again
+            Yeniden dene
           </button>
         </main>
       </body>
