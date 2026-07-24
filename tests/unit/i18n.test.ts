@@ -22,8 +22,8 @@ describe("locale routing", () => {
   });
 
   it("never selects a locale that is not enabled", () => {
-    process.env.ENABLED_LOCALES = "en";
-    expect(negotiateLocale("tr", "tr-TR,tr;q=0.9,en;q=0.4")).toBe("en");
+    process.env.ENABLED_LOCALES = "tr";
+    expect(negotiateLocale("en", "en-US,en;q=0.9,tr;q=0.4")).toBe("tr");
   });
 
   it("can preserve an enabled saved preference", () => {

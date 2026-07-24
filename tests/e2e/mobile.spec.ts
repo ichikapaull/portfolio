@@ -9,22 +9,22 @@ test.use({
 test("mobile navigation is operable with familiar controls", async ({
   page,
 }) => {
-  await page.goto("/en");
-  await page.getByRole("button", { name: /Menu/ }).click();
-  const menu = page.getByRole("dialog", { name: "Site menu" });
+  await page.goto("/tr");
+  await page.getByRole("button", { name: /Menü/ }).click();
+  const menu = page.getByRole("dialog", { name: "Site menüsü" });
   await expect(menu).toBeVisible();
-  await menu.getByRole("link", { name: "Services" }).click();
-  await expect(page).toHaveURL(/\/en\/services$/);
+  await menu.getByRole("link", { name: "Hizmetler" }).click();
+  await expect(page).toHaveURL(/\/tr\/services$/);
 });
 
 test("320px layouts do not create page-level horizontal overflow", async ({
   page,
 }) => {
   for (const path of [
-    "/en",
-    "/en/projects/mentora",
-    "/en/writing/infrastructure-changes-how-you-build-products",
-    "/en/contact",
+    "/tr",
+    "/tr/projects/mentora",
+    "/tr/writing/infrastructure-changes-how-you-build-products",
+    "/tr/contact",
   ]) {
     await page.goto(path);
     const overflow = await page.evaluate(
@@ -40,7 +40,7 @@ test("reduced motion keeps the intentional static hero and omits canvas", async 
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  await expect(page.locator(".signal-diagram")).toBeVisible();
+  await page.goto("/tr");
+  await expect(page.locator(".portrait-stage")).toBeVisible();
   await expect(page.locator("canvas")).toHaveCount(0);
 });

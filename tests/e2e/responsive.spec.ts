@@ -2,10 +2,10 @@ import { expect, test } from "@playwright/test";
 
 const widths = [320, 360, 390, 430, 768, 1024, 1440];
 const routes = [
-  "/en",
-  "/en/projects/mentora",
-  "/en/writing/infrastructure-changes-how-you-build-products",
-  "/en/contact",
+  "/tr",
+  "/tr/projects/mentora",
+  "/tr/writing/infrastructure-changes-how-you-build-products",
+  "/tr/contact",
 ];
 
 test("representative routes stay within the viewport at every required width", async ({

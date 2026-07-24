@@ -7,7 +7,7 @@ describe("seed content honesty", () => {
   it("keeps Mentora explicitly in development", () => {
     const mentora = projects.find((project) => project.slug === "mentora");
     expect(mentora?.stage).toBe("in-development");
-    expect(mentora?.stageLabel).toMatch(/development/i);
+    expect(mentora?.stageLabel).toMatch(/geliştirme/i);
   });
 
   it("keeps the verified restaurant count scoped to the QR menu project", () => {
@@ -17,7 +17,7 @@ describe("seed content honesty", () => {
     expect(metricProjects.map((project) => project.slug)).toEqual([
       "qr-menu-system",
     ]);
-    expect(metricProjects[0]?.evidence?.[0]?.label).toMatch(/restaurant/i);
+    expect(metricProjects[0]?.evidence?.[0]?.label).toMatch(/restoran/i);
   });
 
   it("does not present draft topics as published articles", () => {

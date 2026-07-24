@@ -40,7 +40,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      ENABLED_LOCALES: "en",
+      ENABLED_LOCALES: "tr",
       CONTENT_SOURCE: "repository",
       NEXT_PUBLIC_ENABLE_THREE: "false",
       HOSTNAME: "127.0.0.1",
