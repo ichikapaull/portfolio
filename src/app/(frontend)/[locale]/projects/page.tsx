@@ -14,11 +14,11 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/projects",
-    title: "Selected work",
+    title: "Seçili projeler",
     description:
-      "Products, systems, experiments, and case studies by Ilyas Dal—presented through problems, decisions, architecture, and honest outcomes.",
+      "İlyas Dal'ın problem, karar, mimari ve dürüst sonuçlar üzerinden anlattığı ürünler, sistemler ve vaka çalışmaları.",
   });
 }
 
@@ -30,30 +30,28 @@ export default async function ProjectsPage({ params }: Props) {
     <div className="page-shell">
       <header className="page-intro">
         <div>
-          <span className="eyebrow">Work / Case studies</span>
-          <h1>Problems, decisions, and the systems between them.</h1>
+          <span className="eyebrow">Projeler / Vaka çalışmaları</span>
+          <h1>Problemler, kararlar ve aralarındaki sistemler.</h1>
         </div>
         <div className="page-intro__aside">
           <p>
-            This is not a wall of screenshots. Each project is an account of
-            what needed to change, how I approached it, and what can be said
-            honestly about the result.
+            Bu sayfa bir ekran görüntüsü duvarı değil. Her proje, neyin
+            değişmesi gerektiğini, nasıl yaklaştığımı ve sonuç hakkında dürüstçe
+            ne söylenebileceğini anlatır.
           </p>
           <a href={`/${locale}/contact?intent=project`}>
-            Discuss a similar problem <span aria-hidden="true">↗</span>
+            Benzer bir problemi konuşalım <span aria-hidden="true">↗</span>
           </a>
         </div>
       </header>
       <section className="section" aria-labelledby="project-list-title">
         <div className="section-heading">
-          <span className="eyebrow">Selected archive</span>
+          <span className="eyebrow">Seçili arşiv</span>
           <div>
-            <h2 id="project-list-title">
-              Systems with different centers of gravity.
-            </h2>
+            <h2 id="project-list-title">Ağırlık merkezi farklı sistemler.</h2>
             <p>
-              Mentora is the flagship product. Projects with missing media,
-              dates, links, or verified metrics say so directly.
+              Mentora öne çıkan üründür. Görseli, tarihi, bağlantısı ya da
+              doğrulanmış metriği eksik projeler bunu açıkça belirtir.
             </p>
           </div>
         </div>
@@ -68,10 +66,9 @@ export default async function ProjectsPage({ params }: Props) {
           ))}
           {projects.length === 0 && (
             <div className="empty-state">
-              <h3>The public project archive is being prepared.</h3>
+              <h3>Proje arşivi hazırlanıyor.</h3>
               <p>
-                No case study is currently marked published and ready for this
-                language.
+                Türkçe olarak yayına hazır bir vaka çalışması henüz bulunmuyor.
               </p>
             </div>
           )}

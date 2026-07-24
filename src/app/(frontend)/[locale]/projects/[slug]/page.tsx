@@ -16,17 +16,17 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const safeLocale = isEnabledLocale(locale) ? locale : "en";
+  const safeLocale = isEnabledLocale(locale) ? locale : "tr";
   const project = await getPublicProject(safeLocale, slug);
   if (!project) return {};
   const description =
     project.slug === "mentora"
-      ? `${project.summary} Currently in development.`
+      ? `${project.summary} Şu anda geliştirme aşamasında.`
       : project.summary;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: `/projects/${project.slug}`,
-    title: `${project.title} case study`,
+    title: `${project.title} vaka çalışması`,
     description,
     noIndex: (await draftMode()).isEnabled,
   });
@@ -53,13 +53,13 @@ export default async function ProjectPage({ params }: Props) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
+            name: "Ana sayfa",
             item: new URL(`/${locale}`, getSiteUrl()).toString(),
           },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Work",
+            name: "Projeler",
             item: new URL(`/${locale}/projects`, getSiteUrl()).toString(),
           },
           {
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: Props) {
       },
       {
         "@type": "WebPage",
-        name: `${project.title} case study`,
+        name: `${project.title} vaka çalışması`,
         url: canonical,
         inLanguage: locale,
         description: project.summary,
@@ -93,10 +93,10 @@ export default async function ProjectPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <div className="page-shell">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href={`/${locale}`}>Home</Link>
+        <nav className="breadcrumbs" aria-label="Sayfa yolu">
+          <Link href={`/${locale}`}>Ana sayfa</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/${locale}/projects`}>Work</Link>
+          <Link href={`/${locale}/projects`}>Projeler</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{project.title}</span>
         </nav>
@@ -104,27 +104,27 @@ export default async function ProjectPage({ params }: Props) {
           <div className="case-hero__copy">
             <span className="status-pill">{project.stageLabel}</span>
             <p className="eyebrow">
-              Case study / {String(project.order).padStart(2, "0")}
+              Vaka çalışması / {String(project.order).padStart(2, "0")}
             </p>
             <h1>{project.title}</h1>
             <p className="case-hero__summary">{project.longSummary}</p>
             <dl>
               <div>
-                <dt>Role</dt>
+                <dt>Rol</dt>
                 <dd>{project.role}</dd>
               </div>
               <div>
-                <dt>Capabilities</dt>
+                <dt>Yetkinlikler</dt>
                 <dd>{project.capabilities.join(" · ")}</dd>
               </div>
               <div>
                 <dt>Repository</dt>
                 <dd>
                   {project.privateRepository
-                    ? "Private repository"
+                    ? "Özel repository"
                     : project.repositoryUrl
-                      ? "Public repository"
-                      : "Link not supplied"}
+                      ? "Herkese açık repository"
+                      : "Bağlantı paylaşılmadı"}
                 </dd>
               </div>
             </dl>
@@ -134,15 +134,15 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <div className="case-nav-wrap">
-        <nav className="case-nav" aria-label="On this case study">
-          <span>Reading modes</span>
-          <a href="#overview">Overview</a>
+        <nav className="case-nav" aria-label="Bu vaka çalışmasında">
+          <span>İçindekiler</span>
+          <a href="#overview">Genel bakış</a>
           <a
             href="#technical-deep-dive"
             data-umami-event="Case study deep dive opened"
             data-umami-event-project={project.title}
           >
-            Technical deep dive
+            Teknik detaylar
           </a>
           {allSections.map((section) => (
             <a key={section.id} href={`#${section.id}`}>
@@ -155,12 +155,12 @@ export default async function ProjectPage({ params }: Props) {
       <div className="page-shell case-body">
         <section id="overview" className="case-section case-overview">
           <div>
-            <span className="eyebrow">Overview</span>
-            <h2>The useful problem</h2>
+            <span className="eyebrow">Genel bakış</span>
+            <h2>Çözülmeye değer problem</h2>
           </div>
           <div>
             <p className="lead">{project.problem}</p>
-            <h3>The response</h3>
+            <h3>Yaklaşım</h3>
             <p>{project.solution}</p>
             {project.evidence?.map((evidence) => (
               <div className="case-evidence" key={evidence.value}>
@@ -175,7 +175,7 @@ export default async function ProjectPage({ params }: Props) {
           <section id={section.id} className="case-section" key={section.id}>
             <div>
               <span className="eyebrow">
-                Overview / {section.id.replaceAll("-", " ")}
+                Genel bakış / {section.id.replaceAll("-", " ")}
               </span>
               <h2>{section.title}</h2>
             </div>
@@ -194,18 +194,18 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         ))}
         <div id="technical-deep-dive" className="technical-divider">
-          <span className="eyebrow">Technical deep dive</span>
-          <h2>Decisions behind the interface.</h2>
+          <span className="eyebrow">Teknik detaylar</span>
+          <h2>Arayüzün arkasındaki kararlar.</h2>
           <p>
-            The full content remains in this document. These links are jumps,
-            not hidden tabs.
+            İçeriğin tamamı bu dokümanda yer alır. Bağlantılar gizli sekmeler
+            değil, sayfa içi geçişlerdir.
           </p>
         </div>
         {project.technical.map((section) => (
           <section id={section.id} className="case-section" key={section.id}>
             <div>
               <span className="eyebrow">
-                Technical / {section.id.replaceAll("-", " ")}
+                Teknik / {section.id.replaceAll("-", " ")}
               </span>
               <h2>{section.title}</h2>
             </div>
@@ -226,7 +226,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.gallery && project.gallery.length > 0 && (
           <section
             className="case-gallery"
-            aria-label={`${project.title} gallery`}
+            aria-label={`${project.title} galerisi`}
           >
             {project.gallery.map((asset) => (
               <figure key={asset.url}>
@@ -246,14 +246,14 @@ export default async function ProjectPage({ params }: Props) {
         {project.missing.length > 0 && (
           <section className="case-section missing-register">
             <div>
-              <span className="eyebrow">Honest placeholder</span>
-              <h2>What is still missing</h2>
+              <span className="eyebrow">Dürüst yer tutucu</span>
+              <h2>Henüz eksik olanlar</h2>
             </div>
             <div>
               <p>
-                This case study will grow when the real source material is
-                supplied. Nothing below is represented by a fake asset or
-                guessed value.
+                Gerçek kaynak materyali sağlandığında bu vaka çalışması
+                genişleyecek. Aşağıdakilerin hiçbiri sahte varlık veya tahminî
+                değerle temsil edilmiyor.
               </p>
               <ul>
                 {project.missing.map((item) => (
@@ -264,7 +264,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
         <section className="case-stack">
-          <span className="eyebrow">Known stack</span>
+          <span className="eyebrow">Bilinen teknik yığın</span>
           {project.stack.length > 0 ? (
             <ul>
               {project.stack.map((item) => (
@@ -272,11 +272,11 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           ) : (
-            <p>Technical stack details have not been supplied yet.</p>
+            <p>Teknik yığın detayları henüz paylaşılmadı.</p>
           )}
         </section>
-        <nav className="case-next" aria-label="Next project">
-          <span>Next case study</span>
+        <nav className="case-next" aria-label="Sonraki proje">
+          <span>Sonraki vaka çalışması</span>
           <Link href={`/${locale}/projects/${next?.slug ?? projects[0]!.slug}`}>
             <strong>{next?.title ?? projects[0]!.title}</strong>
             <span aria-hidden="true">↗</span>
