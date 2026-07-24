@@ -9,15 +9,15 @@ export function CalendlyPanel({ url }: { url?: string }) {
   if (!url)
     return (
       <div className="calendar-unavailable">
-        <strong>Scheduling link not configured yet.</strong>
-        <p>Email is the active way to start a conversation.</p>
+        <strong>Takvim bağlantısı henüz yapılandırılmadı.</strong>
+        <p>Bir konuşma başlatmanın aktif yolu e-posta.</p>
       </div>
     );
   return (
     <div className="calendar-panel">
       <p>
-        Calendly is a third-party service. Its page loads only after you choose
-        to open it.
+        Calendly üçüncü taraf bir servistir. Sayfası yalnızca açmayı seçtiğinde
+        yüklenir.
       </p>
       {!active ? (
         <div className="button-row">
@@ -29,7 +29,7 @@ export function CalendlyPanel({ url }: { url?: string }) {
               trackEvent("Calendly opened", { mode: "embed" });
             }}
           >
-            Load scheduling calendar
+            Takvimi yükle
           </button>
           <a
             className="button"
@@ -38,12 +38,12 @@ export function CalendlyPanel({ url }: { url?: string }) {
             rel="noreferrer"
             onClick={() => trackEvent("Calendly opened", { mode: "external" })}
           >
-            Open Calendly in a new tab
+            Calendly’yi yeni sekmede aç
           </a>
         </div>
       ) : (
         <iframe
-          title="Schedule a conversation with Ilyas Dal"
+          title="İlyas Dal ile görüşme planla"
           src={url}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"

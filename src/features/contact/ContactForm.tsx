@@ -9,13 +9,13 @@ import { TurnstileField } from "@/components/forms/TurnstileField";
 import { trackEvent } from "@/lib/analytics/client";
 
 const schema = z.object({
-  name: z.string().trim().min(2, "Please add your name.").max(100),
-  email: z.email("Enter a valid email address.").max(200),
-  projectType: z.string().min(1, "Choose the closest project type."),
+  name: z.string().trim().min(2, "Lütfen adını yaz.").max(100),
+  email: z.email("Geçerli bir e-posta adresi yaz.").max(200),
+  projectType: z.string().min(1, "En yakın proje türünü seç."),
   description: z
     .string()
     .trim()
-    .min(20, "A little more context will help—use at least 20 characters.")
+    .min(20, "Biraz daha bağlam yardımcı olur; en az 20 karakter kullan.")
     .max(3000),
   company: z.string().trim().max(160),
   budget: z.string().max(80),
@@ -58,7 +58,7 @@ export function ContactForm({
   const onChallengeError = useCallback(
     () =>
       setServerError(
-        "Bot protection could not load. Email remains available beside this form.",
+        "Bot koruması yüklenemedi. Formun yanındaki e-posta adresini kullanabilirsin.",
       ),
     [],
   );
@@ -73,14 +73,16 @@ export function ContactForm({
     });
     const payload = (await response
       .json()
-      .catch(() => ({ message: "The inquiry could not be sent." }))) as {
+      .catch(() => ({ message: "Talep gönderilemedi." }))) as {
       message?: string;
     };
     if (!response.ok) {
-      setServerError(payload.message ?? "The inquiry could not be sent.");
+      setServerError(payload.message ?? "Talep gönderilemedi.");
       return;
     }
-    setMessage("Your note is on its way. I aim to reply within 24 hours.");
+    setMessage(
+      "Mesajın yola çıktı. 24 saat içinde yanıt vermeyi hedefliyorum.",
+    );
     trackEvent("Contact form submitted", { projectType: values.projectType });
     reset();
     setToken("");
@@ -103,13 +105,13 @@ export function ContactForm({
     >
       {Object.keys(errors).length > 0 && (
         <div className="form-summary" role="alert">
-          <strong>Please check the highlighted fields.</strong>
-          <p>Your message has not been sent yet.</p>
+          <strong>Lütfen işaretli alanları kontrol et.</strong>
+          <p>Mesajın henüz gönderilmedi.</p>
         </div>
       )}
       <div className="form-grid">
         <label>
-          <span>Name</span>
+          <span>Ad</span>
           <input
             {...register("name")}
             autoComplete="name"
@@ -118,7 +120,7 @@ export function ContactForm({
           {errors.name && <small>{errors.name.message}</small>}
         </label>
         <label>
-          <span>Email</span>
+          <span>E-posta</span>
           <input
             {...register("email")}
             type="email"
@@ -130,58 +132,55 @@ export function ContactForm({
         </label>
       </div>
       <label>
-        <span>Project type</span>
+        <span>Proje türü</span>
         <select
           {...register("projectType")}
           aria-invalid={Boolean(errors.projectType)}
         >
-          <option value="">Choose one</option>
-          <option value="automation">Automation Sprint</option>
-          <option value="mvp">SaaS MVP Build</option>
-          <option value="product">Custom Product Partnership</option>
-          <option value="web-application">Custom web application</option>
-          <option value="consulting">Technical consulting</option>
-          <option value="hiring">Role or team opportunity</option>
-          <option value="other">Something else</option>
+          <option value="">Birini seç</option>
+          <option value="automation">Otomasyon Sprint’i</option>
+          <option value="mvp">SaaS MVP geliştirme</option>
+          <option value="product">Özel ürün ortaklığı</option>
+          <option value="web-application">Özel web uygulaması</option>
+          <option value="consulting">Teknik danışmanlık</option>
+          <option value="hiring">Rol veya ekip fırsatı</option>
+          <option value="other">Başka bir şey</option>
         </select>
         {errors.projectType && <small>{errors.projectType.message}</small>}
       </label>
       <label>
-        <span>What is not working yet?</span>
+        <span>Henüz ne çalışmıyor?</span>
         <textarea
           {...register("description")}
           rows={7}
-          placeholder="A short description of the problem, who it affects, and what a useful result would look like."
+          placeholder="Problemi, kimi etkilediğini ve faydalı bir sonucun nasıl görüneceğini kısaca anlat."
           aria-invalid={Boolean(errors.description)}
         />
         {errors.description && <small>{errors.description.message}</small>}
       </label>
       <details className="optional-fields">
-        <summary>Add optional project context</summary>
+        <summary>İsteğe bağlı proje bağlamı ekle</summary>
         <div className="form-grid">
           <label>
-            <span>Company</span>
+            <span>Şirket</span>
             <input {...register("company")} autoComplete="organization" />
           </label>
           <label>
-            <span>Budget range</span>
+            <span>Bütçe aralığı</span>
             <select {...register("budget")}>
-              <option value="">Not specified</option>
-              <option value="exploring">Still exploring</option>
-              <option value="defined-small">Defined focused budget</option>
-              <option value="defined-product">Defined product budget</option>
-              <option value="discuss">Prefer to discuss</option>
+              <option value="">Belirtilmedi</option>
+              <option value="exploring">Henüz araştırıyorum</option>
+              <option value="defined-small">Odaklı bir bütçe var</option>
+              <option value="defined-product">Ürün bütçesi belirli</option>
+              <option value="discuss">Konuşmayı tercih ederim</option>
             </select>
           </label>
           <label>
-            <span>Desired timeline</span>
-            <input
-              {...register("timeline")}
-              placeholder="For example: this quarter"
-            />
+            <span>Hedeflenen zaman</span>
+            <input {...register("timeline")} placeholder="Örneğin: bu çeyrek" />
           </label>
           <label>
-            <span>Existing website</span>
+            <span>Mevcut web sitesi</span>
             <input
               {...register("website")}
               type="url"
@@ -192,12 +191,12 @@ export function ContactForm({
           </label>
         </div>
         <p className="attachment-note">
-          File attachments are intentionally not accepted in v1. This keeps the
-          public form safer; relevant files can be shared after the first reply.
+          v1’de dosya ekleri bilinçli olarak kabul edilmiyor. İlgili dosyaları
+          ilk yanıttan sonra paylaşabiliriz.
         </p>
       </details>
       <label className="honeypot" aria-hidden="true">
-        Address line
+        Adres satırı
         <input {...register("addressLine")} tabIndex={-1} autoComplete="off" />
       </label>
       <TurnstileField
@@ -212,11 +211,11 @@ export function ContactForm({
           type="submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? "Sending…" : "Send the inquiry"}
+          {isSubmitting ? "Gönderiliyor…" : "Talebi gönder"}
         </button>
         <p>
-          Private by design: this website sends your inquiry by email and does
-          not store it in its database.
+          Tasarım gereği gizli: bu site talebini e-posta ile iletir ve
+          veritabanında saklamaz.
         </p>
       </div>
       {message && (

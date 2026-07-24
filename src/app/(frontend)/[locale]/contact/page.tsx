@@ -15,11 +15,11 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/contact",
-    title: "Start a project",
+    title: "Bir proje başlat",
     description:
-      "Tell Ilyas Dal about a software, AI, automation, web product, or digital systems problem worth solving.",
+      "İlyas Dal'a çözülmeye değer yazılım, yapay zekâ, otomasyon, web ürünü veya dijital sistem problemini anlat.",
   });
 }
 
@@ -41,16 +41,17 @@ export default async function ContactPage({ searchParams, params }: Props) {
     <div className="page-shell contact-page">
       <header className="page-intro">
         <div>
-          <span className="eyebrow">Contact / Selected projects</span>
-          <h1>Tell me what is not working yet.</h1>
+          <span className="eyebrow">İletişim / Seçili projeler</span>
+          <h1>Henüz neyin çalışmadığını anlat.</h1>
         </div>
         <div className="page-intro__aside">
           <p>
-            A useful first message does not need a perfect brief. Explain the
-            problem, who it affects, and what a better result might look like.
+            Faydalı bir ilk mesajın kusursuz bir brief olması gerekmez.
+            Problemi, kimi etkilediğini ve daha iyi bir sonucun nasıl
+            görüneceğini anlat.
           </p>
           <a href={`mailto:${chrome.email}`}>{chrome.email}</a>
-          <p>I aim to reply within 24 hours.</p>
+          <p>24 saat içinde yanıt vermeyi hedefliyorum.</p>
         </div>
       </header>
       <section
@@ -58,11 +59,11 @@ export default async function ContactPage({ searchParams, params }: Props) {
         aria-labelledby="inquiry-title"
       >
         <div>
-          <span className="eyebrow">Project inquiry</span>
-          <h2 id="inquiry-title">Start with the essentials.</h2>
+          <span className="eyebrow">Proje talebi</span>
+          <h2 id="inquiry-title">Önce temel noktalar.</h2>
           <p>
-            The form gets out of the way quickly. Optional context stays
-            optional, and your submission is not stored by this website.
+            Form yalnızca gerekli bilgileri ister. İsteğe bağlı alanlar öyle
+            kalır ve gönderin bu sitenin veritabanında saklanmaz.
           </p>
         </div>
         <ContactForm
@@ -74,11 +75,11 @@ export default async function ContactPage({ searchParams, params }: Props) {
         aria-labelledby="calendar-title"
       >
         <div>
-          <span className="eyebrow">Scheduling / Optional</span>
-          <h2 id="calendar-title">Prefer to choose a time?</h2>
+          <span className="eyebrow">Takvim / İsteğe bağlı</span>
+          <h2 id="calendar-title">Bir zaman seçmek ister misin?</h2>
           <p>
-            The scheduling interface stays outside the critical path and does
-            not load until you ask for it.
+            Takvim arayüzü kritik akışın dışında kalır ve sen istemeden
+            yüklenmez.
           </p>
         </div>
         <CalendlyPanel
