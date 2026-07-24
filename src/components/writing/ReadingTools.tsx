@@ -54,9 +54,9 @@ export function ReadingTools({
       <div className="reading-progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <nav className="toc" aria-label="On this page">
+      <nav className="toc" aria-label="Bu sayfada">
         <details open>
-          <summary>On this page</summary>
+          <summary>Bu sayfada</summary>
           <ol>
             {headings.map((heading) => (
               <li key={heading.id}>

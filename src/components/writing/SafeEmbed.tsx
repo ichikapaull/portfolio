@@ -34,14 +34,14 @@ export function SafeEmbed({ provider, resourceId, title, description }: Embed) {
       ) : (
         <div className="embed-facade">
           <p>
-            This{" "}
+            Bu{" "}
             {provider === "youtube"
               ? "YouTube"
               : provider === "x"
                 ? "X"
                 : "LinkedIn"}{" "}
-            content is hosted by a third party and loads only after you choose
-            to open it.
+            içeriği üçüncü tarafça barındırılır ve yalnızca açmayı seçtiğinde
+            yüklenir.
           </p>
           <button
             className="button"
@@ -51,7 +51,7 @@ export function SafeEmbed({ provider, resourceId, title, description }: Embed) {
               trackEvent("External embed opened", { provider });
             }}
           >
-            Load {provider === "youtube" ? "video" : "post"}
+            {provider === "youtube" ? "Videoyu" : "Gönderiyi"} yükle
           </button>
         </div>
       )}

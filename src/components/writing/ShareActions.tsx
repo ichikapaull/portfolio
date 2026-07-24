@@ -15,8 +15,8 @@ export function ShareActions({ title, url }: { title: string; url: string }) {
     window.setTimeout(() => setCopied(false), 1800);
   }
   return (
-    <div className="share-actions" aria-label="Share this piece">
-      <span>Share</span>
+    <div className="share-actions" aria-label="Bu yazıyı paylaş">
+      <span>Paylaş</span>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
         target="_blank"
@@ -32,10 +32,10 @@ export function ShareActions({ title, url }: { title: string; url: string }) {
         X
       </a>
       <button type="button" onClick={copy}>
-        {copied ? "Copied" : "Copy link"}
+        {copied ? "Kopyalandı" : "Bağlantıyı kopyala"}
       </button>
       <span className="sr-only" aria-live="polite">
-        {copied ? "Article link copied." : ""}
+        {copied ? "Yazı bağlantısı kopyalandı." : ""}
       </span>
     </div>
   );

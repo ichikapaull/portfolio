@@ -39,7 +39,7 @@ export function MermaidDiagram({
         <ol
           className="diagram-flow"
           tabIndex={0}
-          aria-label={`${title}: horizontally scrollable diagram steps`}
+          aria-label={`${title}: yatay kaydırılabilir diyagram adımları`}
         >
           {nodes.map((node) => (
             <li key={node.id}>
@@ -50,12 +50,12 @@ export function MermaidDiagram({
         </ol>
       ) : (
         <div className="diagram-fallback">
-          <span>Text diagram</span>
+          <span>Metin diyagramı</span>
           <pre>{source}</pre>
         </div>
       )}
       <details>
-        <summary>View Mermaid source</summary>
+        <summary>Mermaid kaynağını gör</summary>
         <pre>{source}</pre>
       </details>
     </figure>

@@ -12,13 +12,13 @@ const schema = z.object({
   displayName: z
     .string()
     .trim()
-    .min(2, "Use at least 2 characters.")
-    .max(60, "Use 60 characters or fewer."),
+    .min(2, "En az 2 karakter kullan.")
+    .max(60, "En fazla 60 karakter kullan."),
   body: z
     .string()
     .trim()
-    .min(2, "Write a comment before submitting.")
-    .max(1600, "Use 1,600 characters or fewer."),
+    .min(2, "Göndermeden önce bir yorum yaz.")
+    .max(1600, "En fazla 1.600 karakter kullan."),
   website: z.string().max(0),
 });
 type Values = z.infer<typeof schema>;
@@ -49,7 +49,7 @@ export function CommentForm({
   const onChallengeError = useCallback(
     () =>
       setServerError(
-        "Bot protection could not load. You can still reach Ilyas by email.",
+        "Bot koruması yüklenemedi. İlyas'a e-posta ile ulaşabilirsin.",
       ),
     [],
   );
@@ -69,15 +69,15 @@ export function CommentForm({
     });
     const payload = (await response
       .json()
-      .catch(() => ({ message: "The comment could not be submitted." }))) as {
+      .catch(() => ({ message: "Yorum gönderilemedi." }))) as {
       message?: string;
     };
     if (!response.ok) {
-      setServerError(payload.message ?? "The comment could not be submitted.");
+      setServerError(payload.message ?? "Yorum gönderilemedi.");
       return;
     }
     setMessage(
-      "Submitted for review. It will appear here only after moderation.",
+      "İnceleme için gönderildi. Yalnızca moderasyondan sonra burada görünecek.",
     );
     reset();
     setToken("");
@@ -94,11 +94,11 @@ export function CommentForm({
     >
       {hasErrors && (
         <div className="form-summary" role="alert">
-          <strong>Check the highlighted fields.</strong>
+          <strong>İşaretli alanları kontrol et.</strong>
         </div>
       )}
       <label>
-        <span>Display name</span>
+        <span>Görünen ad</span>
         <input
           {...register("displayName")}
           autoComplete="name"
@@ -112,7 +112,7 @@ export function CommentForm({
         )}
       </label>
       <label>
-        <span>Comment</span>
+        <span>Yorum</span>
         <textarea
           {...bodyField}
           onChange={(event) => {
@@ -129,12 +129,12 @@ export function CommentForm({
           <small id="comment-body-error">{errors.body.message}</small>
         )}
         <small id="comment-limit">
-          {bodyLength} / 1,600 characters. Plain text only; links and markup are
-          not accepted.
+          {bodyLength} / 1.600 karakter. Yalnızca düz metin; bağlantı ve
+          işaretleme kabul edilmez.
         </small>
       </label>
       <label className="honeypot" aria-hidden="true">
-        Website
+        Web sitesi
         <input {...register("website")} tabIndex={-1} autoComplete="off" />
       </label>
       <TurnstileField
@@ -148,7 +148,7 @@ export function CommentForm({
         type="submit"
         disabled={isSubmitting}
       >
-        {isSubmitting ? "Submitting…" : "Submit for review"}
+        {isSubmitting ? "Gönderiliyor…" : "İnceleme için gönder"}
       </button>
       {message && (
         <p className="form-success" role="status">

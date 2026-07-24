@@ -28,11 +28,11 @@ export async function generateMetadata({
   const query = await searchParams;
   const filtered = Object.values(query).some(Boolean);
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/writing",
-    title: "Writing",
+    title: "Yazılar",
     description:
-      "Essays, articles, tutorials, build logs, and notes by Ilyas Dal on products, software, AI, automation, infrastructure, and entrepreneurship.",
+      "İlyas Dal'dan ürün, yazılım, yapay zekâ, otomasyon, altyapı ve girişimcilik üzerine denemeler, makaleler ve geliştirme notları.",
     noIndex: filtered,
   });
 }
@@ -88,18 +88,18 @@ export default async function WritingPage({ params, searchParams }: Props) {
     <div className="page-shell writing-index">
       <header className="page-intro">
         <div>
-          <span className="eyebrow">Writing / Publication</span>
-          <h1>Ideas tested against the work.</h1>
+          <span className="eyebrow">Yazılar / Yayın</span>
+          <h1>İşin içinde sınanan fikirler.</h1>
         </div>
         <div className="page-intro__aside">
           <p>
-            Five-to-eight-minute pieces about building products, operating
-            systems, applying AI carefully, and learning through software that
-            has to work.
+            Ürün geliştirmek, sistem işletmek, yapay zekâyı dikkatle uygulamak
+            ve gerçekten çalışması gereken yazılımdan öğrenmek üzerine yazılar.
           </p>
           <p>
-            <strong>Editorial status:</strong> one substantial seed demonstrates
-            the reading system; draft topics remain clearly unpublished.
+            <strong>Editoryal durum:</strong> bir kapsamlı taslak okuma
+            sistemini gösteriyor; diğer taslak konular açıkça yayından ayrı
+            tutuluyor.
           </p>
         </div>
       </header>
@@ -108,77 +108,77 @@ export default async function WritingPage({ params, searchParams }: Props) {
         aria-labelledby="browse-writing"
       >
         <div className="section-heading">
-          <span className="eyebrow">Browse</span>
+          <span className="eyebrow">Keşfet</span>
           <div>
-            <h2 id="browse-writing">Find a useful thread.</h2>
-            <p>Filters produce shareable URLs and combine across facets.</p>
+            <h2 id="browse-writing">Faydalı bir iz bul.</h2>
+            <p>Filtreler paylaşılabilir URL’ler üretir ve birlikte çalışır.</p>
           </div>
         </div>
         <form className="writing-filters" method="get" role="search">
           <label className="filter-search">
-            <span>Search writing</span>
+            <span>Yazılarda ara</span>
             <input
               name="q"
               type="search"
               defaultValue={filters.q}
-              placeholder="Products, infrastructure, automation…"
+              placeholder="Ürünler, altyapı, otomasyon…"
             />
           </label>
           <details open>
-            <summary>Filter options</summary>
+            <summary>Filtre seçenekleri</summary>
             <div className="filter-grid">
               <label>
-                <span>Category</span>
+                <span>Kategori</span>
                 <select name="category" defaultValue={filters.category}>
-                  <option value="">All categories</option>
+                  <option value="">Tüm kategoriler</option>
                   {categories.map((category) => (
                     <option key={category}>{category}</option>
                   ))}
                 </select>
               </label>
               <label>
-                <span>Type</span>
+                <span>Tür</span>
                 <select name="type" defaultValue={filters.type}>
-                  <option value="">All types</option>
+                  <option value="">Tüm türler</option>
                   {types.map((type) => (
                     <option key={type}>{type}</option>
                   ))}
                 </select>
               </label>
               <label>
-                <span>Tag</span>
+                <span>Etiket</span>
                 <select name="tag" defaultValue={filters.tag}>
-                  <option value="">All tags</option>
+                  <option value="">Tüm etiketler</option>
                   {tags.map((tag) => (
                     <option key={tag}>{tag}</option>
                   ))}
                 </select>
               </label>
               <label>
-                <span>Year</span>
+                <span>Yıl</span>
                 <select name="year" defaultValue={filters.year}>
-                  <option value="">All years</option>
+                  <option value="">Tüm yıllar</option>
                   {years.map((year) => (
                     <option key={year}>{year}</option>
                   ))}
                 </select>
               </label>
               <label>
-                <span>Reading time</span>
+                <span>Okuma süresi</span>
                 <select name="read" defaultValue={filters.read}>
-                  <option value="">Any length</option>
-                  <option value="short">Up to 5 minutes</option>
-                  <option value="standard">6–8 minutes</option>
-                  <option value="deep">9+ minutes</option>
+                  <option value="">Tüm uzunluklar</option>
+                  <option value="short">5 dakikaya kadar</option>
+                  <option value="standard">6–8 dakika</option>
+                  <option value="deep">9+ dakika</option>
                 </select>
               </label>
               <div className="filter-actions">
                 <button className="button button--signal" type="submit">
-                  Apply filters
+                  Filtreleri uygula
                 </button>
                 {active && (
                   <Link className="button" href={`/${locale}/writing`}>
-                    Reset
+                    Sıfırla
                   </Link>
                 )}
               </div>
@@ -186,8 +186,8 @@ export default async function WritingPage({ params, searchParams }: Props) {
           </details>
         </form>
         <p className="result-count" aria-live="polite">
-          {results.length === 1 ? "1 piece" : `${results.length} pieces`} in the
-          current view.
+          Bu görünümde{" "}
+          {results.length === 1 ? "1 yazı" : `${results.length} yazı`} var.
         </p>
         <div className="writing-results">
           {results.map((post) => (
@@ -196,7 +196,7 @@ export default async function WritingPage({ params, searchParams }: Props) {
                 <span className="status-pill">{post.statusLabel}</span>
                 <span>{post.contentType}</span>
                 <span>{post.category}</span>
-                <span>{post.readingMinutes} min</span>
+                <span>{post.readingMinutes} dk</span>
               </div>
               <h3>
                 <Link
@@ -218,13 +218,13 @@ export default async function WritingPage({ params, searchParams }: Props) {
           {results.length === 0 && (
             <div className="empty-state">
               <span aria-hidden="true">⌕</span>
-              <h3>No piece matches that combination.</h3>
+              <h3>Bu filtrelerle eşleşen yazı yok.</h3>
               <p>
-                Try a broader phrase or clear one of the filters. The draft desk
-                is intentionally not included in search results.
+                Daha geniş bir ifade dene veya filtrelerden birini temizle.
+                Taslaklar arama sonuçlarına bilinçli olarak dahil edilmez.
               </p>
               <Link className="button" href={`/${locale}/writing`}>
-                Clear all filters
+                Tüm filtreleri temizle
               </Link>
             </div>
           )}
@@ -236,12 +236,12 @@ export default async function WritingPage({ params, searchParams }: Props) {
           aria-labelledby="draft-title"
         >
           <div className="section-heading">
-            <span className="eyebrow">Draft desk</span>
+            <span className="eyebrow">Taslak masası</span>
             <div>
-              <h2 id="draft-title">In progress, not published.</h2>
+              <h2 id="draft-title">Üzerinde çalışılıyor, yayında değil.</h2>
               <p>
-                These are real editorial directions, shown without pretending
-                the articles are finished.
+                Bunlar gerçek editoryal yönler; yazılar tamamlanmış gibi
+                davranmadan gösteriliyor.
               </p>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default async function WritingPage({ params, searchParams }: Props) {
                 <span>{post.contentType}</span>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
-                <small>Draft — no publication date</small>
+                <small>Taslak — yayın tarihi yok</small>
               </article>
             ))}
           </div>

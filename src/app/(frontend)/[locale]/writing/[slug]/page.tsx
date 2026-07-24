@@ -24,11 +24,11 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const safeLocale = isEnabledLocale(locale) ? locale : "en";
+  const safeLocale = isEnabledLocale(locale) ? locale : "tr";
   const post = await getPublicPost(safeLocale, slug);
   if (!post) return {};
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: `/writing/${post.slug}`,
     title: post.title,
     description: post.excerpt,
@@ -78,10 +78,10 @@ export default async function WritingDetailPage({ params }: Props) {
       />
       <ReadingTools headings={headings} />
       <div className="page-shell">
-        <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href={`/${locale}`}>Home</Link>
+        <nav className="breadcrumbs" aria-label="Sayfa yolu">
+          <Link href={`/${locale}`}>Ana sayfa</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/${locale}/writing`}>Writing</Link>
+          <Link href={`/${locale}/writing`}>Yazılar</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{post.title}</span>
         </nav>
@@ -90,28 +90,27 @@ export default async function WritingDetailPage({ params }: Props) {
             <span className="status-pill">{post.statusLabel}</span>
             <span>{post.contentType}</span>
             <span>{post.category}</span>
-            <span>{post.readingMinutes} min read</span>
+            <span>{post.readingMinutes} dk okuma</span>
             {post.publishedAt ? (
               <time dateTime={post.publishedAt}>{post.publishedAt}</time>
             ) : (
-              <span>No publication date</span>
+              <span>Yayın tarihi yok</span>
             )}
           </div>
           <h1>{post.title}</h1>
           <p>{post.excerpt}</p>
-          <ul aria-label="Tags">
+          <ul aria-label="Etiketler">
             {post.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
           {post.status === "seed" && (
             <div className="seed-note">
-              <strong>About this piece</strong>
+              <strong>Bu yazı hakkında</strong>
               <p>
-                This is a production-shaped editorial seed used to demonstrate
-                the reading system. It has no invented publication date and is
-                excluded from search indexing until Ilyas reviews and formally
-                publishes it.
+                Bu, okuma sistemini göstermek için hazırlanmış editoryal bir
+                taslaktır. Uydurma yayın tarihi taşımaz; İlyas inceleyip resmen
+                yayınlayana kadar arama indeksinden hariç tutulur.
               </p>
             </div>
           )}
@@ -119,10 +118,10 @@ export default async function WritingDetailPage({ params }: Props) {
       </div>
       <div className="article-layout page-shell">
         <aside className="article-aside">
-          <span className="eyebrow">Reading note</span>
+          <span className="eyebrow">Okuma notu</span>
           <p>
-            The contents remain readable without JavaScript. Diagrams include
-            prose alternatives and code stays inside its own scroll region.
+            İçerik JavaScript olmadan da okunabilir. Diyagramların metinsel
+            alternatifi vardır; kod kendi kaydırma alanında kalır.
           </p>
           <ShareActions title={post.title} url={canonical} />
         </aside>
@@ -133,7 +132,10 @@ export default async function WritingDetailPage({ params }: Props) {
             if (block.type === "heading")
               return (
                 <h2 id={block.id} key={block.id}>
-                  <a href={`#${block.id}`} aria-label={`Link to ${block.text}`}>
+                  <a
+                    href={`#${block.id}`}
+                    aria-label={`${block.text} bölümüne bağlantı`}
+                  >
                     #
                   </a>
                   {block.text}
@@ -181,14 +183,11 @@ export default async function WritingDetailPage({ params }: Props) {
         </div>
       </div>
       <div className="page-shell">
-        <nav
-          className="publication-adjacent"
-          aria-label="Adjacent publications"
-        >
+        <nav className="publication-adjacent" aria-label="Komşu yazılar">
           <div>
             {previous && (
               <>
-                <span>Previous</span>
+                <span>Önceki</span>
                 <Link href={`/${locale}/writing/${previous.slug}`}>
                   {previous.title}
                 </Link>
@@ -198,7 +197,7 @@ export default async function WritingDetailPage({ params }: Props) {
           <div>
             {next && (
               <>
-                <span>Next</span>
+                <span>Sonraki</span>
                 <Link href={`/${locale}/writing/${next.slug}`}>
                   {next.title}
                 </Link>
@@ -207,19 +206,19 @@ export default async function WritingDetailPage({ params }: Props) {
           </div>
           {!previous && !next && (
             <p>
-              This is the first readable seed in the publication. Future
-              published pieces will appear here as previous and next links.
+              Bu, yayındaki ilk okunabilir taslak. Gelecekte yayınlanan yazılar
+              burada önceki ve sonraki bağlantıları olarak görünecek.
             </p>
           )}
         </nav>
         <section className="comments-section" aria-labelledby="comments-title">
           <div>
-            <span className="eyebrow">Discussion</span>
-            <h2 id="comments-title">Add a thoughtful note.</h2>
+            <span className="eyebrow">Tartışma</span>
+            <h2 id="comments-title">Düşünceli bir not ekle.</h2>
             {comments.length === 0 ? (
               <p>
-                No approved notes yet. Start the discussion; submissions appear
-                only after moderation.
+                Henüz onaylanmış not yok. Tartışmayı başlat; gönderiler yalnızca
+                moderasyondan sonra görünür.
               </p>
             ) : (
               <ol className="comment-list">
@@ -238,16 +237,14 @@ export default async function WritingDetailPage({ params }: Props) {
                 ))}
               </ol>
             )}
-            <Link href={`/${locale}/comment-policy`}>
-              Read the comment policy
-            </Link>
+            <Link href={`/${locale}/comment-policy`}>Yorum ilkelerini oku</Link>
           </div>
           {post.commentsEnabled !== false ? (
             <LazyCommentForm postSlug={post.slug} locale={locale} />
           ) : (
             <div className="calendar-unavailable">
-              <strong>Comments are closed for this piece.</strong>
-              <p>The published discussion remains readable.</p>
+              <strong>Bu yazı için yorumlar kapalı.</strong>
+              <p>Yayınlanmış tartışma okunmaya devam eder.</p>
             </div>
           )}
         </section>

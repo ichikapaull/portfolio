@@ -20,16 +20,16 @@ export function CodeSnippet({
   return (
     <figure className="code-snippet">
       <figcaption>
-        <span>{filename ?? "Code example"}</span>
+        <span>{filename ?? "Kod örneği"}</span>
         <span>{language}</span>
         <button type="button" onClick={copy}>
-          {copied ? "Copied" : "Copy code"}
+          {copied ? "Kopyalandı" : "Kodu kopyala"}
         </button>
       </figcaption>
       <div
         className="code-scroll"
         role="region"
-        aria-label={`${language} code${filename ? ` from ${filename}` : ""}`}
+        aria-label={`${language} kodu${filename ? `, ${filename} dosyasından` : ""}`}
         tabIndex={0}
       >
         <pre>
@@ -37,7 +37,7 @@ export function CodeSnippet({
         </pre>
       </div>
       <span className="sr-only" aria-live="polite">
-        {copied ? "Code copied to clipboard." : ""}
+        {copied ? "Kod panoya kopyalandı." : ""}
       </span>
     </figure>
   );

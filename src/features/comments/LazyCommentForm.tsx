@@ -24,7 +24,7 @@ export function LazyCommentForm({
         <Suspense
           fallback={
             <p className="form-pending" role="status">
-              Preparing the comment form…
+              Yorum formu hazırlanıyor…
             </p>
           }
         >
@@ -33,15 +33,15 @@ export function LazyCommentForm({
       ) : (
         <div>
           <p>
-            Add a display name and a plain-text note. Every submission is
-            moderated before it appears.
+            Bir görünen ad ve düz metin not ekle. Her gönderi görünmeden önce
+            moderasyondan geçer.
           </p>
           <button
             className="button button--signal"
             type="button"
             onClick={() => setActive(true)}
           >
-            Write a comment
+            Yorum yaz
           </button>
         </div>
       )}
