@@ -9,11 +9,11 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/stackon",
     title: "StackON",
     description:
-      "StackON is the software company founded and operated by Ilyas Dal for product development and selected international client work.",
+      "StackON, ürün geliştirme ve seçili uluslararası müşteri işleri için İlyas Dal tarafından kurulan ve yönetilen yazılım şirketidir.",
   });
 }
 
@@ -24,7 +24,7 @@ export default async function StackonPage({ params }: Props) {
     "@type": "WebPage",
     name: "StackON",
     url: new URL(`/${locale}/stackon`, getSiteUrl()).toString(),
-    description: "The software company founded and operated by Ilyas Dal.",
+    description: "İlyas Dal tarafından kurulan ve yönetilen yazılım şirketi.",
     about: {
       "@type": "Organization",
       name: "StackON",
@@ -40,65 +40,64 @@ export default async function StackonPage({ params }: Props) {
       <div className="page-shell">
         <header className="stackon-hero">
           <div>
-            <span className="eyebrow">Company / Directly operated</span>
+            <span className="eyebrow">Şirket / Doğrudan yönetim</span>
             <h1>
               Stack<span>ON</span>
             </h1>
           </div>
           <div>
             <p>
-              StackON is the software company I founded and operate for product
-              development and selected client work.
+              StackON, ürün geliştirme ve seçili müşteri işleri için kurduğum ve
+              yönettiğim yazılım şirketi.
             </p>
             <small>
-              No large team, client list, revenue, or company history is implied
-              here.
+              Burada büyük ekip, müşteri listesi, gelir veya şirket geçmişi
+              iddiası bulunmuyor.
             </small>
           </div>
         </header>
         <section className="section stackon-statement">
           <div>
-            <span className="eyebrow">What it does</span>
-            <h2>A company surface for serious software work.</h2>
+            <span className="eyebrow">Ne yapar?</span>
+            <h2>Ciddi yazılım işleri için bir şirket yüzeyi.</h2>
           </div>
           <div>
             <p>
-              StackON supports international freelance and product-development
-              work across custom web applications, SaaS MVPs, automation, AI
-              integrations, backend systems, infrastructure, and deployment.
+              StackON; özel web uygulamaları, SaaS MVP’leri, otomasyon, yapay
+              zekâ entegrasyonları, backend sistemleri, altyapı ve deployment
+              alanlarında uluslararası freelance ve ürün işlerini destekler.
             </p>
             <p>
-              It remains directly connected to my personal practice. The company
-              name provides continuity and a context for delivery; it does not
-              put distance between a client and the person thinking through the
-              system.
+              Kişisel çalışma pratiğimle doğrudan bağlantılı kalır. Şirket adı
+              devamlılık ve teslim bağlamı sağlar; müşteriyle sistemi düşünen
+              kişi arasına mesafe koymaz.
             </p>
           </div>
         </section>
         <section className="section stackon-links">
           <article>
             <span>01</span>
-            <h2>Product work</h2>
+            <h2>Ürün çalışmaları</h2>
             <p>
-              Mentora and the broader project archive show the kinds of systems
-              I am interested in building.
+              Mentora ve proje arşivi geliştirmek istediğim sistem türlerini
+              gösterir.
             </p>
-            <Link href={`/${locale}/projects`}>Explore selected work</Link>
+            <Link href={`/${locale}/projects`}>Seçili projeleri incele</Link>
           </article>
           <article>
             <span>02</span>
-            <h2>Client work</h2>
+            <h2>Müşteri işleri</h2>
             <p>
-              Focused automation, MVPs, and custom product partnerships provide
-              a practical way to work together.
+              Odaklı otomasyonlar, MVP’ler ve özel ürün ortaklıkları birlikte
+              çalışmanın pratik yollarını sunar.
             </p>
-            <Link href={`/${locale}/services`}>See the engagement models</Link>
+            <Link href={`/${locale}/services`}>Çalışma modellerini gör</Link>
           </article>
           <article>
             <span>03</span>
-            <h2>Start direct</h2>
-            <p>Email remains the fastest and clearest way to begin.</p>
-            <Link href={`/${locale}/contact`}>Tell me about the problem</Link>
+            <h2>Doğrudan başla</h2>
+            <p>E-posta, başlamanın en hızlı ve net yolu.</p>
+            <Link href={`/${locale}/contact`}>Problemi anlat</Link>
           </article>
         </section>
       </div>

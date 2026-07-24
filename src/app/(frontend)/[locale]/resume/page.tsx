@@ -9,11 +9,11 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/resume",
-    title: "Résumé",
+    title: "Özgeçmiş",
     description:
-      "A concise web résumé for Ilyas Dal, product-minded full-stack developer working across AI, automation, web products, and digital systems.",
+      "Yapay zekâ, otomasyon, web ürünleri ve dijital sistemler alanında çalışan ürün odaklı full-stack geliştirici İlyas Dal'ın web özgeçmişi.",
   });
 }
 
@@ -23,102 +23,102 @@ export default async function ResumePage({ params }: Props) {
     <div className="page-shell resume-page">
       <header className="resume-header">
         <div>
-          <span className="eyebrow">Web résumé / Print ready</span>
+          <span className="eyebrow">Web özgeçmiş / Yazdırılabilir</span>
           <h1>Ilyas Dal</h1>
-          <p>Product-Minded Full-Stack Developer</p>
-          <small>AI, Automation, Web Products, and Digital Systems</small>
+          <p>Ürün Odaklı Full-Stack Geliştirici</p>
+          <small>
+            Yapay zekâ, otomasyon, web ürünleri ve dijital sistemler
+          </small>
         </div>
-        <div className="resume-downloads" aria-label="Résumé downloads">
+        <div className="resume-downloads" aria-label="Özgeçmiş indirmeleri">
           <button className="button" type="button" disabled>
-            English PDF — file will be added
+            İngilizce PDF — dosya eklenecek
           </button>
           <button className="button" type="button" disabled>
-            Turkish PDF — file will be added
+            Türkçe PDF — dosya eklenecek
           </button>
           <span className="button" role="note">
-            Use your browser’s print command
+            Tarayıcının yazdır komutunu kullan
           </span>
         </div>
       </header>
       <div className="resume-grid">
         <aside>
           <section>
-            <h2>Profile</h2>
+            <h2>Profil</h2>
             <p>
-              I build software around real problems—from AI-assisted products
-              and business automation to full-stack platforms and
-              infrastructure.
+              Yapay zekâ destekli ürünlerden iş otomasyonuna, full-stack
+              platformlardan altyapıya kadar gerçek problemler etrafında yazılım
+              geliştiriyorum.
             </p>
           </section>
           <section>
-            <h2>Core range</h2>
+            <h2>Temel çalışma alanı</h2>
             <ul>
-              <li>Product thinking and UX</li>
-              <li>React, Next.js, and TypeScript</li>
-              <li>Node.js and backend systems</li>
-              <li>PostgreSQL and data modeling</li>
-              <li>AI integrations and automation</li>
-              <li>Linux, Docker, CI, and deployment</li>
+              <li>Ürün düşüncesi ve UX</li>
+              <li>React, Next.js ve TypeScript</li>
+              <li>Node.js ve backend sistemleri</li>
+              <li>PostgreSQL ve veri modelleme</li>
+              <li>Yapay zekâ entegrasyonları ve otomasyon</li>
+              <li>Linux, Docker, CI ve deployment</li>
             </ul>
           </section>
           <section>
-            <h2>Contact</h2>
+            <h2>İletişim</h2>
             <a href="mailto:ilyasdal@proton.me">ilyasdal@proton.me</a>
-            <p>Available for selected remote projects and suitable roles.</p>
+            <p>Seçili uzaktan projeler ve uygun roller için müsait.</p>
           </section>
         </aside>
         <div>
           <section>
-            <h2>Selected product work</h2>
+            <h2>Seçili ürün çalışmaları</h2>
             <article>
               <h3>Mentora</h3>
               <span>
-                Founder, product designer, and full-stack developer · In
-                development
+                Kurucu, ürün tasarımcısı ve full-stack geliştirici · Geliştirme
+                aşamasında
               </span>
               <p>
-                An AI-supported education platform shaped around student,
-                teacher, school, and administrator workflows.
+                Öğrenci, öğretmen, okul ve yönetici iş akışları etrafında
+                şekillenen yapay zekâ destekli eğitim platformu.
               </p>
             </article>
             <article>
               <h3>StackON</h3>
-              <span>Founder and developer</span>
+              <span>Kurucu ve geliştirici</span>
               <p>
-                The software company I founded and operate for product
-                development and selected client work.
+                Ürün geliştirme ve seçili müşteri işleri için kurduğum ve
+                yönettiğim yazılım şirketi.
               </p>
             </article>
             <article>
               <h3>QR Menu System</h3>
-              <span>Product and full-stack development</span>
-              <p>A digital menu system used across 84 restaurants.</p>
+              <span>Ürün ve full-stack geliştirme</span>
+              <p>84 restoranda kullanılan dijital menü sistemi.</p>
             </article>
-            <Link href={`/${locale}/projects`}>Read the full case studies</Link>
+            <Link href={`/${locale}/projects`}>Vaka çalışmalarını oku</Link>
           </section>
           <section>
-            <h2>Experience</h2>
+            <h2>Çalışma biçimi</h2>
             <article>
-              <h3>Systems administration internship</h3>
-              <span>Özgür Yazılım A.Ş.</span>
+              <h3>Ürün, uygulama ve altyapı</h3>
               <p>
-                Systems administration experience that contributes to my work
-                across Linux, infrastructure, deployment, reliability, and
-                application architecture.
+                Linux, altyapı ve deployment bilgisi; uygulama güvenilirliği,
+                güvenlik ve mimari kararlarını ürünün bir parçası olarak ele
+                almamı sağlıyor.
               </p>
               <small>
-                Dates have not been supplied and are intentionally omitted.
+                Doğrulanmamış tarih ve kurum bilgileri bilinçli olarak yer
+                almıyor.
               </small>
             </article>
           </section>
           <section>
-            <h2>Technical context</h2>
+            <h2>Teknik bağlam</h2>
             <p>
-              More than a decade exploring software and technology across web
-              development, product design, Linux systems, automation,
-              infrastructure, SaaS, and AI-assisted applications. This describes
-              a long learning and building path, not a claim of equivalent
-              formal employment.
+              Web geliştirme, ürün tasarımı, Linux sistemleri, otomasyon,
+              altyapı, SaaS ve yapay zekâ destekli uygulamalar arasında geniş
+              bir geliştirme pratiği.
             </p>
           </section>
         </div>

@@ -9,43 +9,43 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/uses",
-    title: "Uses",
+    title: "Kullandıklarım",
     description:
-      "The operating systems, editors, development stack, AI tools, and daily software currently known in Ilyas Dal’s working setup.",
+      "İlyas Dal'ın çalışma düzenindeki işletim sistemleri, editörler, geliştirme yığını ve yapay zekâ araçları.",
   });
 }
 
 const repositoryGroups = [
   {
     category: "hardware",
-    title: "Hardware",
-    note: "Specific hardware models have not been supplied and are intentionally omitted.",
+    title: "Donanım",
+    note: "Belirli donanım modelleri paylaşılmadığı için bilinçli olarak yer almıyor.",
     items: [],
   },
   {
     category: "operating-systems",
-    title: "Operating systems",
-    note: "A Linux-first working environment.",
+    title: "İşletim sistemleri",
+    note: "Linux öncelikli bir çalışma ortamı.",
     items: ["Arch Linux", "Linux infrastructure"],
   },
   {
     category: "editor",
-    title: "Editor",
-    note: "Different tools for different editing distances.",
+    title: "Editör",
+    note: "Farklı düzenleme mesafeleri için farklı araçlar.",
     items: ["VS Code", "Neovim / NVChad"],
   },
   {
     category: "terminal",
     title: "Terminal",
-    note: "Exact shell and terminal details are still pending.",
+    note: "Shell ve terminal detayları henüz bekleniyor.",
     items: [],
   },
   {
     category: "development",
-    title: "Development stack",
-    note: "A practical full-stack product toolkit.",
+    title: "Geliştirme yığını",
+    note: "Pratik bir full-stack ürün araç seti.",
     items: [
       "Next.js",
       "TypeScript",
@@ -60,14 +60,14 @@ const repositoryGroups = [
   },
   {
     category: "ai-tools",
-    title: "AI development tools",
-    note: "Used inside a broader engineering process.",
+    title: "Yapay zekâ geliştirme araçları",
+    note: "Daha geniş bir mühendislik sürecinin içinde kullanılır.",
     items: ["Codex"],
   },
   {
     category: "applications",
-    title: "Daily applications",
-    note: "A verified application list has not been supplied yet.",
+    title: "Günlük uygulamalar",
+    note: "Doğrulanmış uygulama listesi henüz paylaşılmadı.",
     items: [],
   },
 ];
@@ -92,18 +92,21 @@ export default async function UsesPage({ params }: Props) {
     <div className="page-shell uses-page">
       <header className="page-intro">
         <div>
-          <span className="eyebrow">Uses / Working setup</span>
-          <h1>Tools that help the work disappear.</h1>
+          <span className="eyebrow">Kullandıklarım / Çalışma düzeni</span>
+          <h1>İşin önünden çekilen araçlar.</h1>
         </div>
         <div className="page-intro__aside">
           <p>
-            A useful setup is not a technology-logo collection. This page names
-            what is known and leaves hardware or daily-tool specifics empty
-            until they are real.
+            Faydalı bir çalışma düzeni teknoloji logosu koleksiyonu değildir. Bu
+            sayfa bilinenleri adlandırır; donanım ve günlük araç detaylarını
+            gerçek olana kadar boş bırakır.
           </p>
         </div>
       </header>
-      <section className="section uses-grid" aria-label="Tools by category">
+      <section
+        className="section uses-grid"
+        aria-label="Kategorilere göre araçlar"
+      >
         {groups.map((group, index) => (
           <article key={group.title}>
             <span>0{index + 1}</span>
@@ -117,7 +120,7 @@ export default async function UsesPage({ params }: Props) {
               </ul>
             ) : (
               <div className="honest-empty">
-                Details pending — no placeholder models added.
+                Detaylar bekleniyor — yer tutucu model eklenmedi.
               </div>
             )}
           </article>

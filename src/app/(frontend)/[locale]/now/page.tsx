@@ -11,11 +11,11 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return buildMetadata({
-    locale: isEnabledLocale(locale) ? locale : "en",
+    locale: isEnabledLocale(locale) ? locale : "tr",
     path: "/now",
-    title: "Now",
+    title: "Şimdi",
     description:
-      "What Ilyas Dal is building, learning, reading, and available for now—maintained manually without location tracking.",
+      "İlyas Dal'ın şu anda geliştirdikleri, öğrendikleri, okudukları ve müsaitlik durumu; konum takibi olmadan manuel olarak güncellenir.",
     noIndex: true,
   });
 }
@@ -25,46 +25,45 @@ export default async function NowPage({ params }: Props) {
   const update = await getPublicNow(locale);
   const entries = [
     {
-      title: "Building",
+      title: "Geliştiriyorum",
       text:
         update?.building ??
-        "Mentora, this portfolio and publication, and selected software work through StackON.",
+        "Mentora, bu portföy ve yayın sistemi, ayrıca StackON üzerinden seçili yazılım işleri.",
     },
     {
-      title: "Learning",
-      text:
-        update?.learning || "Current learning notes have not been supplied.",
+      title: "Öğreniyorum",
+      text: update?.learning || "Güncel öğrenme notları henüz paylaşılmadı.",
     },
     {
-      title: "Reading",
-      text: update?.reading || "No current reading list has been supplied.",
+      title: "Okuyorum",
+      text: update?.reading || "Güncel okuma listesi henüz paylaşılmadı.",
     },
     {
-      title: "Current city",
+      title: "Şu anki şehir",
       text:
         update?.city ||
-        "Not supplied. Location is always entered manually and never inferred.",
+        "Paylaşılmadı. Konum her zaman manuel girilir ve asla tahmin edilmez.",
     },
   ];
   return (
     <div className="page-shell now-page">
       <header className="page-intro">
         <div>
-          <span className="eyebrow">Now / Manually maintained</span>
-          <h1>A current working note.</h1>
+          <span className="eyebrow">Şimdi / Manuel güncelleme</span>
+          <h1>Güncel bir çalışma notu.</h1>
         </div>
         <div className="page-intro__aside">
           <p>
-            This page never uses geolocation. Location and dates appear only
-            when Ilyas enters them manually.
+            Bu sayfa asla coğrafi konum kullanmaz. Konum ve tarihler yalnızca
+            İlyas manuel olarak girdiğinde görünür.
           </p>
           <p>
-            <strong>Last updated:</strong>{" "}
+            <strong>Son güncelleme:</strong>{" "}
             {update
               ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
                   new Date(update.updatedAt),
                 )
-              : "date not supplied yet"}
+              : "tarih henüz paylaşılmadı"}
           </p>
         </div>
       </header>
@@ -78,12 +77,12 @@ export default async function NowPage({ params }: Props) {
         ))}
         <article>
           <span>05</span>
-          <h2>Availability</h2>
+          <h2>Müsaitlik</h2>
           <p>
-            Available for selected freelance projects and relevant remote
-            opportunities.
+            Seçili freelance projeler ve uygun uzaktan çalışma fırsatları için
+            müsait.
           </p>
-          <Link href={`/${locale}/contact`}>Start a conversation</Link>
+          <Link href={`/${locale}/contact`}>Bir konuşma başlat</Link>
         </article>
       </section>
     </div>
