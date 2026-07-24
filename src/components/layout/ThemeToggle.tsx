@@ -22,23 +22,23 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
 
   const nextLabel =
     preference === "system"
-      ? "Switch to a fixed theme"
+      ? "Sabit bir temaya geç"
       : preference === "light"
-        ? "Switch to dark theme"
-        : "Use system theme";
+        ? "Koyu temaya geç"
+        : "Sistem temasını kullan";
 
   return (
     <button
       className="theme-toggle"
       type="button"
       onClick={toggleTheme}
-      aria-label={`Color theme: ${preference}. ${nextLabel}.`}
+      aria-label={`Renk teması: ${themeLabel(preference)}. ${nextLabel}.`}
       title={nextLabel}
     >
       <span aria-hidden="true" className="theme-toggle__icon">
         ◐
       </span>
-      {!compact && <span>Theme: {themeLabel(preference)}</span>}
+      {!compact && <span>Tema: {themeLabel(preference)}</span>}
     </button>
   );
 }
@@ -68,7 +68,7 @@ function getServerThemePreference(): ThemePreference {
 }
 
 function themeLabel(preference: ThemePreference) {
-  if (preference === "light") return "Light";
-  if (preference === "dark") return "Dark";
-  return "System";
+  if (preference === "light") return "Açık";
+  if (preference === "dark") return "Koyu";
+  return "Sistem";
 }

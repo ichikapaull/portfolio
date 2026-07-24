@@ -17,7 +17,7 @@ export function ProjectCard({
       <Link
         href={`/${locale}/projects/${project.slug}`}
         className="project-card__visual"
-        aria-label={`Open ${project.title} case study`}
+        aria-label={`${project.title} vaka çalışmasını aç`}
         data-umami-event="Project opened"
         data-umami-event-project={project.title}
       >
@@ -38,11 +38,17 @@ export function ProjectCard({
           </Link>
         </h3>
         <p>{project.summary}</p>
-        <ul aria-label="Capabilities">
+        <ul aria-label="Yetkinlikler">
           {project.capabilities.map((capability) => (
             <li key={capability}>{capability}</li>
           ))}
         </ul>
+        <Link
+          className="project-card__link"
+          href={`/${locale}/projects/${project.slug}`}
+        >
+          Vaka çalışmasını incele <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </article>
   );

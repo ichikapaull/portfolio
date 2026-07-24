@@ -14,9 +14,9 @@ export function SiteFooter({
   return (
     <footer className="site-footer">
       <div className="site-footer__signal">
-        <span>Have a problem worth solving?</span>
+        <span>Çözülmeye değer bir problemin mi var?</span>
         <a href={`mailto:${chrome.email}`}>
-          {chrome.contactPrompt || "Tell me what is not working yet"}{" "}
+          {chrome.contactPrompt || "Henüz neyin çalışmadığını anlat"}{" "}
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -26,10 +26,10 @@ export function SiteFooter({
           <p>
             {chrome.title}
             <br />
-            Working remotely across locations.
+            Uzaktan, doğrudan ve ürün odaklı çalışır.
           </p>
         </div>
-        <nav aria-label="Secondary navigation">
+        <nav aria-label="İkincil navigasyon">
           {chrome.secondary.map((item) => (
             <Link key={item.href} href={`/${locale}${item.href}`}>
               {item.label}

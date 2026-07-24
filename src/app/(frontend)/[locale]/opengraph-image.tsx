@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ilyas Dal — Product-Minded Full-Stack Developer";
+export const alt = "İlyas Dal — Ürün Odaklı Full-Stack Geliştirici";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>Ilyas Dal</span>
-        <span style={{ color: "#42616a" }}>Product / Code / Systems</span>
+        <span style={{ color: "#42616a" }}>Ürün / Kod / Sistem</span>
       </div>
       <div style={{ display: "flex", alignItems: "flex-end", gap: 48 }}>
         <div
@@ -40,8 +40,8 @@ export default function OpenGraphImage() {
             maxWidth: 820,
           }}
         >
-          Complicated problems into{" "}
-          <span style={{ color: "#be4c20" }}>useful software.</span>
+          Karmaşık problemlerden{" "}
+          <span style={{ color: "#be4c20" }}>çalışan ürünlere.</span>
         </div>
         <div
           style={{
@@ -66,8 +66,8 @@ export default function OpenGraphImage() {
           fontSize: 24,
         }}
       >
-        <span>Product-Minded Full-Stack Developer</span>
-        <span>AI · Automation · Web Products · Digital Systems</span>
+        <span>Ürün Odaklı Full-Stack Geliştirici</span>
+        <span>Yapay zekâ · Otomasyon · Web ürünleri · Dijital sistemler</span>
       </div>
     </div>,
     size,

@@ -35,7 +35,7 @@ export function ProjectVisual({
     <div
       className={`project-visual project-visual--${project.theme}${compact ? " project-visual--compact" : ""}`}
       role="img"
-      aria-label={`${project.title} abstract system composition; no product screenshot is available yet.`}
+      aria-label={`${project.title} için soyut sistem kompozisyonu; gerçek ürün görseli henüz mevcut değil.`}
     >
       <span className="project-visual__label">
         {project.title} / {String(project.order).padStart(2, "0")}
@@ -46,11 +46,11 @@ export function ProjectVisual({
         <i />
         <i />
       </div>
-      <strong>{project.capabilities[0] ?? "System"}</strong>
+      <strong>{project.capabilities[0] ?? "Sistem"}</strong>
       <small>
-        Visual placeholder
+        Görsel yer tutucu
         <br />
-        Real media pending
+        Gerçek medya bekleniyor
       </small>
     </div>
   );

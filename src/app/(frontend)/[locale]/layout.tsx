@@ -66,6 +66,7 @@ export default async function FrontendLayout({
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${manrope.variable} ${newsreader.variable} ${plexMono.variable}`}
     >
@@ -74,7 +75,7 @@ export default async function FrontendLayout({
       </head>
       <body>
         <a className="skip-link" href="#main-content">
-          Skip to main content
+          Ana içeriğe geç
         </a>
         <SiteHeader locale={locale} chrome={chrome} />
         <main id="main-content" tabIndex={-1}>

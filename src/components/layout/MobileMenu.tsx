@@ -45,14 +45,14 @@ export function MobileMenu({
         aria-expanded={open}
         aria-controls="site-menu"
       >
-        <span>Menu</span>
+        <span>Menü</span>
         <span aria-hidden="true">＋</span>
       </button>
       <dialog
         ref={dialogRef}
         id="site-menu"
         className="menu-dialog"
-        aria-label="Site menu"
+        aria-label="Site menüsü"
         onCancel={(event) => {
           event.preventDefault();
           close();
@@ -64,17 +64,17 @@ export function MobileMenu({
       >
         <div className="menu-dialog__inner">
           <div className="menu-dialog__top">
-            <span className="eyebrow">Navigate</span>
+            <span className="eyebrow">Navigasyon</span>
             <button
               className="menu-close"
               type="button"
               onClick={close}
               autoFocus
             >
-              Close <span aria-hidden="true">×</span>
+              Kapat <span aria-hidden="true">×</span>
             </button>
           </div>
-          <nav aria-label="Mobile primary">
+          <nav aria-label="Mobil ana navigasyon">
             <ol className="menu-primary">
               {chrome.primary.map((item, index) => (
                 <li key={item.href}>
@@ -87,7 +87,7 @@ export function MobileMenu({
             </ol>
           </nav>
           <div className="menu-secondary">
-            <nav aria-label="Mobile secondary">
+            <nav aria-label="Mobil ikincil navigasyon">
               {chrome.secondary.map((item) => (
                 <NavLink
                   key={item.href}

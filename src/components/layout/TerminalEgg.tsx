@@ -3,25 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 
 const commands: Record<string, string> = {
-  help: "Commands: projects, about, contact, writing, coffee, sudo hire ilyas, clear",
+  help: "Komutlar: projects, about, contact, writing, coffee, sudo hire ilyas, clear",
   projects:
-    "Selected systems: Mentora, QR Menu, ResuMeUp, SkillForge, Sentora, RemoteMetrics, VaultGate.",
+    "Seçili sistemler: Mentora, QR Menü, ResuMeUp, SkillForge, Sentora, RemoteMetrics, VaultGate.",
   about:
-    "Product-minded full-stack developer working across product, code, AI, automation, and infrastructure.",
+    "Ürün, kod, yapay zekâ, otomasyon ve altyapı boyunca çalışan ürün odaklı full-stack geliştirici.",
   contact: "Email: ilyasdal@proton.me",
   writing:
-    "Notes on products, systems, automation, infrastructure, and the work behind them.",
-  coffee: "Strong, unhurried, and usually beside a terminal.",
+    "Ürünler, sistemler, otomasyon, altyapı ve bunların arkasındaki iş üzerine notlar.",
+  coffee: "Sert, aceleye gelmemiş ve genellikle terminalin yanında.",
   "sudo hire ilyas":
-    "No elevated privileges required. Start with: mailto:ilyasdal@proton.me",
+    "Yükseltilmiş yetki gerekmiyor. Şuradan başla: mailto:ilyasdal@proton.me",
 };
 
 export function TerminalEgg() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [lines, setLines] = useState<string[]>([
-    "local note ready — type help",
-  ]);
+  const [lines, setLines] = useState<string[]>(["yerel not hazır — help yaz"]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -53,7 +51,7 @@ export function TerminalEgg() {
       setLines((current) => [
         ...current,
         `› ${input}`,
-        commands[command] ?? "Unknown local command. Try help.",
+        commands[command] ?? "Bilinmeyen yerel komut. help dene.",
       ]);
     setInput("");
   }
@@ -62,16 +60,16 @@ export function TerminalEgg() {
     <dialog
       ref={dialogRef}
       className="terminal-dialog"
-      aria-label="Hidden local terminal note"
+      aria-label="Gizli yerel terminal notu"
       onCancel={(event) => {
         event.preventDefault();
         setOpen(false);
       }}
     >
       <div className="terminal-top">
-        <span>ilyas.local — safe mode</span>
+        <span>ilyas.local — güvenli mod</span>
         <button type="button" onClick={() => setOpen(false)}>
-          Close
+          Kapat
         </button>
       </div>
       <div className="terminal-output" aria-live="polite">
@@ -81,7 +79,7 @@ export function TerminalEgg() {
       </div>
       <form onSubmit={run}>
         <label>
-          <span className="sr-only">Local command</span>
+          <span className="sr-only">Yerel komut</span>
           <span aria-hidden="true">›</span>
           <input
             ref={inputRef}

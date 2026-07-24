@@ -36,7 +36,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
   const [status, setStatus] = useState(
-    "Start typing to search work and writing.",
+    "Proje ve yazılarda aramak için yazmaya başla.",
   );
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -75,25 +75,25 @@ export function CommandPalette({
     const controller = new AbortController();
     const timer = window.setTimeout(
       async () => {
-        setStatus("Searching…");
+        setStatus("Aranıyor…");
         try {
           const response = await fetch(
             `/api/search?locale=${locale}&q=${encodeURIComponent(query)}`,
             { signal: controller.signal },
           );
-          if (!response.ok) throw new Error("Search unavailable");
+          if (!response.ok) throw new Error("Arama kullanılamıyor");
           const payload = (await response.json()) as { results: SearchItem[] };
           setResults(payload.results);
           setStatus(
             payload.results.length === 1
-              ? "1 result."
-              : `${payload.results.length} results.`,
+              ? "1 sonuç."
+              : `${payload.results.length} sonuç.`,
           );
         } catch (error) {
           if ((error as Error).name !== "AbortError") {
             setResults([]);
             setStatus(
-              "Search is temporarily unavailable. Page links still work below.",
+              "Arama geçici olarak kullanılamıyor. Aşağıdaki sayfa bağlantıları çalışmaya devam ediyor.",
             );
           }
         }
@@ -114,13 +114,13 @@ export function CommandPalette({
 
   async function copyEmail() {
     await navigator.clipboard.writeText(email);
-    setStatus("Email copied.");
+    setStatus("E-posta adresi kopyalandı.");
     trackEvent("Email copied", { surface: "command-palette" });
   }
 
   function switchTheme() {
     const { preference } = cycleThemePreference();
-    setStatus(`Color theme set to ${preference}.`);
+    setStatus(`Renk teması ${preference} olarak ayarlandı.`);
   }
 
   return (
@@ -132,7 +132,7 @@ export function CommandPalette({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
       >
-        <span>Search</span>
+        <span>Ara</span>
         <kbd>⌘ K</kbd>
       </button>
       <dialog
@@ -147,21 +147,21 @@ export function CommandPalette({
         <div className="command-panel">
           <div className="command-topline">
             <div>
-              <span className="eyebrow">Quick access</span>
-              <h2 id="command-title">Where do you want to go?</h2>
+              <span className="eyebrow">Hızlı erişim</span>
+              <h2 id="command-title">Nereye gitmek istersin?</h2>
             </div>
             <button type="button" className="command-close" onClick={close}>
-              Close <kbd>Esc</kbd>
+              Kapat <kbd>Esc</kbd>
             </button>
           </div>
           <label className="command-search">
-            <span className="sr-only">Search pages, projects, and writing</span>
+            <span className="sr-only">Sayfa, proje ve yazılarda ara</span>
             <span aria-hidden="true">⌕</span>
             <input
               ref={inputRef}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search pages, projects, and writing"
+              placeholder="Sayfa, proje ve yazılarda ara"
               autoComplete="off"
             />
           </label>
@@ -193,14 +193,14 @@ export function CommandPalette({
               </Link>
             ))}
           </div>
-          <div className="command-actions" aria-label="Quick actions">
+          <div className="command-actions" aria-label="Hızlı işlemler">
             <button type="button" onClick={copyEmail}>
-              Copy email
+              E-postayı kopyala
             </button>
             <button type="button" onClick={switchTheme}>
-              Switch color theme
+              Renk temasını değiştir
             </button>
-            <a href={`mailto:${email}`}>Start an email</a>
+            <a href={`mailto:${email}`}>E-posta gönder</a>
             {quickLinks.slice(0, 4).map((item) => (
               <Link
                 key={item.href}

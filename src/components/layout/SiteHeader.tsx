@@ -20,12 +20,15 @@ export function SiteHeader({
         <Link
           href={`/${locale}`}
           className="brand-mark"
-          aria-label="ID — Ilyas Dal, home"
+          aria-label="İlyas Dal — ana sayfa"
         >
-          <span>ID</span>
-          <small>Product / Code / Systems</small>
+          <span className="brand-mark__symbol">İD</span>
+          <span className="brand-mark__name">
+            <strong>İlyas Dal</strong>
+            <small>Ürün · Kod · Sistem</small>
+          </span>
         </Link>
-        <nav className="desktop-nav" aria-label="Primary navigation">
+        <nav className="desktop-nav" aria-label="Ana navigasyon">
           {chrome.primary.map((item) => (
             <NavLink key={item.href} href={`/${locale}${item.href}`}>
               {item.label}
